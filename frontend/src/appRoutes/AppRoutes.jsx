@@ -45,6 +45,7 @@ const NearestBranchFinder = React.lazy(() => import("../pages/branchFinder/Neare
 const PayNowPage = React.lazy(() => import("../pages/payNow/PayNowPage"));
 const UploadMediaPage = React.lazy(() => import("../pages/uploadMedia/UploadMediaPage"));
 const CertificatePreviewPage = React.lazy(() => import("../pages/certification/CertificatePreviewPage"));
+const CyberPassPage = React.lazy(() => import("../pages/cyberPass/CyberPassPage"));
 
 function ApplyCertificateRedirect() {
   React.useEffect(() => {
@@ -237,6 +238,10 @@ export default function AppRoutes() {
           element={<Memories />}
         />
 
+        {/* Student Cyber Pass 3D Generator */}
+        <Route path="cyber-pass" element={<CyberPassPage />} />
+        <Route path="student-pass" element={<CyberPassPage />} />
+        <Route path="id-pass" element={<CyberPassPage />} />
         {/* Franchise & Pay Now */}
         <Route
           path="franchise"

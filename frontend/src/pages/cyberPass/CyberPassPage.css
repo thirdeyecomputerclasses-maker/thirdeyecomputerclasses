@@ -1,0 +1,1224 @@
+/* ==========================================================================
+   CyberPassPage.css - Holographic Student Cyber Pass Generator
+   ThirdEye Computer Classes - Cyber Luxury Gold & Obsidian Dark Theme
+   ========================================================================== */
+
+.cyber-pass-page {
+  position: relative;
+  min-height: 100vh;
+  background-color: #060503;
+  color: #f4f4f5;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  padding-top: 210px; /* Generous clearance below fixed floating capsule navbar */
+  padding-bottom: 90px;
+}
+
+/* Background Atmospheric Glows */
+.cyber-ambient-orb {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+}
+
+.cyber-ambient-orb.orb-top {
+  top: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 450px;
+  background: radial-gradient(circle, rgba(246, 217, 107, 0.12) 0%, rgba(217, 119, 6, 0.04) 50%, transparent 75%);
+}
+
+.cyber-ambient-orb.orb-bottom {
+  bottom: 10%;
+  right: 5%;
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(249, 226, 9, 0.08) 0%, transparent 70%);
+}
+
+.cyber-grid-mesh {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(246, 217, 107, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(246, 217, 107, 0.025) 1px, transparent 1px);
+  background-size: 45px 45px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.cyber-pass-container {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+/* ── Header Block ── */
+.cyber-header-block {
+  text-align: center;
+  max-width: 850px;
+  margin: 0 auto 50px;
+}
+
+.cyber-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  background: rgba(246, 217, 107, 0.1);
+  border: 1px solid rgba(246, 217, 107, 0.3);
+  border-radius: 9999px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #f6d96b;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  box-shadow: 0 0 20px rgba(246, 217, 107, 0.12);
+}
+
+.cyber-page-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0 0 16px;
+  text-transform: uppercase;
+}
+
+.title-gold-glow {
+  color: #f9e209;
+  text-shadow: 0 0 35px rgba(249, 226, 9, 0.4);
+}
+
+.cyber-page-subtitle {
+  font-size: clamp(14px, 1.8vw, 17px);
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0 auto;
+}
+
+/* ── Two Column Studio Layout ── */
+.cyber-studio-layout {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 40px;
+  align-items: start;
+  margin-bottom: 60px;
+}
+
+/* ==========================================================================
+   LEFT COLUMN: 3D Holographic Card Interactive Component
+   ========================================================================== */
+.cyber-preview-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.cyber-card-3d-wrapper {
+  perspective: 1200px;
+  width: 100%;
+  max-width: 450px;
+  display: flex;
+  justify-content: center;
+  cursor: grab;
+}
+
+.cyber-card-3d-wrapper:active {
+  cursor: grabbing;
+}
+
+.cyber-holographic-card {
+  position: relative;
+  width: 100%;
+  background: linear-gradient(135deg, #110e08 0%, #080604 50%, #151109 100%);
+  border: 1.5px solid rgba(246, 217, 107, 0.45);
+  border-radius: 28px;
+  padding: 30px 26px;
+  box-shadow:
+    0 25px 50px -12px rgba(0, 0, 0, 0.9),
+    0 0 35px rgba(246, 217, 107, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: transform 0.12s ease-out, box-shadow 0.25s ease;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  user-select: none;
+}
+
+.cyber-holographic-card.is-tilted {
+  box-shadow:
+    0 35px 70px -15px rgba(0, 0, 0, 0.95),
+    0 0 50px rgba(246, 217, 107, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* Dynamic Holographic Foil Glare Overlay */
+.card-holographic-glare {
+  position: absolute;
+  inset: -50%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+}
+
+.card-inner-shell {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Card Top Branding Bar */
+.card-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(246, 217, 107, 0.2);
+  padding-bottom: 16px;
+}
+
+.card-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.card-logo-img {
+  height: 38px;
+  width: auto;
+  object-contain: contain;
+  filter: drop-shadow(0 2px 8px rgba(246, 217, 107, 0.3));
+}
+
+.card-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-brand-name {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+}
+
+.card-brand-tag {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  color: #f6d96b;
+  letter-spacing: 0.06em;
+}
+
+/* Virtual Smart Chip */
+.card-smart-chip {
+  width: 44px;
+  height: 32px;
+  background: #18140c;
+  border: 1.5px solid rgba(246, 217, 107, 0.7);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  padding: 4px 6px;
+  box-shadow: inset 0 0 8px rgba(246, 217, 107, 0.2);
+}
+
+.chip-line {
+  height: 1.5px;
+  background: rgba(246, 217, 107, 0.5);
+  border-radius: 2px;
+}
+
+/* Card Body */
+.card-body-section {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.card-avatar-box {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.card-avatar-ring {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: #120e06;
+  border: 2px solid #f6d96b;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 24px rgba(246, 217, 107, 0.28);
+  overflow: hidden;
+  padding: 4px;
+}
+
+.card-avatar-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
+.card-avatar-svg-wrap {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(246, 217, 107, 0.4));
+}
+
+.card-avatar-svg-wrap svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.card-rank-badge {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  background: #f6d96b;
+  color: #000000;
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.card-identity-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-id-code {
+  font-family: "Rajdhani", monospace;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(246, 217, 107, 0.85);
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.card-student-name {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-track-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #f6d96b;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+}
+
+.card-track-short {
+  font-size: 11px;
+  color: #a1a1aa;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Selected Campus Ribbon */
+.card-campus-ribbon {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(246, 217, 107, 0.08);
+  border: 1px solid rgba(246, 217, 107, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.card-campus-text {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Power Stats Matrix */
+.card-stats-matrix {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: rgba(0, 0, 0, 0.35);
+  border-radius: 12px;
+  padding: 12px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.card-stat-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-stat-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a1a1aa;
+}
+
+.card-stat-meta strong {
+  color: #f6d96b;
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.card-stat-track {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.card-stat-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #f9e209, #f6d96b);
+  border-radius: 4px;
+  transition: width 0.35s ease;
+}
+
+/* Card Footer Bar */
+.card-footer-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-top: 1px solid rgba(246, 217, 107, 0.18);
+  padding-top: 14px;
+}
+
+.card-security-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card-iso-stamp {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 700;
+  color: #71717a;
+  letter-spacing: 0.04em;
+}
+
+.card-privilege-note {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  color: #f6d96b;
+  letter-spacing: 0.04em;
+}
+
+.card-seal-box {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-seal-text {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: rgba(246, 217, 107, 0.9);
+}
+
+.card-seal-year {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 9px;
+  color: #a1a1aa;
+}
+
+/* Hint under Card */
+.card-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 18px;
+  font-size: 12px;
+  color: #71717a;
+  text-align: center;
+}
+
+.hint-indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #f6d96b;
+  animation: pulse 1.5s infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.4; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   RIGHT COLUMN: Customizer Studio Controls
+   ========================================================================== */
+.controls-card {
+  background: #0d0a06;
+  border: 1px solid rgba(246, 217, 107, 0.22);
+  border-radius: 24px;
+  padding: 32px 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+}
+
+.controls-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 26px;
+  letter-spacing: 0.02em;
+}
+
+.controls-live-tag {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  background: rgba(246, 217, 107, 0.15);
+  color: #f6d96b;
+  border: 1px solid rgba(246, 217, 107, 0.35);
+  padding: 3px 8px;
+  border-radius: 6px;
+  letter-spacing: 0.08em;
+}
+
+.control-group {
+  margin-bottom: 24px;
+}
+
+.control-label {
+  display: block;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #e4e4e7;
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+/* Text Input */
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cyber-input {
+  width: 100%;
+  background: #141009;
+  border: 1px solid rgba(246, 217, 107, 0.25);
+  border-radius: 12px;
+  padding: 12px 70px 12px 16px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cyber-input:focus {
+  border-color: #f6d96b;
+  box-shadow: 0 0 16px rgba(246, 217, 107, 0.2);
+}
+
+.input-char-count {
+  position: absolute;
+  right: 14px;
+  font-size: 11px;
+  color: #71717a;
+  font-family: monospace;
+  pointer-events: none;
+}
+
+/* Track Options Grid */
+.track-options-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.track-option-btn {
+  background: #141009;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 12px 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.track-option-btn:hover {
+  background: #1c160c;
+  border-color: rgba(246, 217, 107, 0.35);
+  transform: translateY(-1px);
+}
+
+.track-option-btn.is-selected {
+  background: rgba(246, 217, 107, 0.12);
+  border-color: #f6d96b;
+  box-shadow: 0 0 16px rgba(246, 217, 107, 0.15);
+}
+
+.track-btn-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.track-mini-emblem {
+  width: 22px;
+  height: 22px;
+  filter: drop-shadow(0 0 6px rgba(246, 217, 107, 0.5));
+}
+
+.track-mini-emblem svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.track-code {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  color: #71717a;
+}
+
+.track-option-btn.is-selected .track-code {
+  color: #f6d96b;
+}
+
+.track-btn-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: 3px;
+}
+
+.track-btn-short {
+  font-size: 10px;
+  color: #a1a1aa;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Campus Select Dropdown */
+.select-wrap {
+  position: relative;
+}
+
+.cyber-select {
+  width: 100%;
+  background: #141009;
+  border: 1px solid rgba(246, 217, 107, 0.25);
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  outline: none;
+  cursor: pointer;
+}
+
+.cyber-select:focus {
+  border-color: #f6d96b;
+  box-shadow: 0 0 16px rgba(246, 217, 107, 0.2);
+}
+
+/* ==========================================================================
+   Avatar Customizer: Mode Switch (Emblem vs Upload Photo)
+   ========================================================================== */
+.avatar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.avatar-header-row .control-label {
+  margin-bottom: 0;
+}
+
+.avatar-mode-switch {
+  display: inline-flex;
+  background: #141009;
+  border: 1px solid rgba(246, 217, 107, 0.25);
+  border-radius: 10px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.mode-switch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: #a1a1aa;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.mode-switch-btn:hover {
+  color: #ffffff;
+}
+
+.mode-switch-btn.is-active {
+  background: rgba(246, 217, 107, 0.18);
+  color: #f6d96b;
+  box-shadow: 0 0 10px rgba(246, 217, 107, 0.2);
+}
+
+/* Photo Upload Controls */
+.photo-upload-container {
+  margin-top: 4px;
+}
+
+.photo-dropzone-btn {
+  width: 100%;
+  background: #141009;
+  border: 1.5px dashed rgba(246, 217, 107, 0.35);
+  border-radius: 14px;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+  text-align: center;
+}
+
+.photo-dropzone-btn:hover {
+  background: #1c150b;
+  border-color: #f6d96b;
+  box-shadow: 0 0 18px rgba(246, 217, 107, 0.18);
+  transform: translateY(-1px);
+}
+
+.dropzone-icon-circle {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(246, 217, 107, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(246, 217, 107, 0.25);
+}
+
+.dropzone-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.dropzone-sub {
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.photo-uploaded-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #141009;
+  border: 1px solid rgba(246, 217, 107, 0.3);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.photo-thumb-preview {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #f6d96b;
+  box-shadow: 0 0 12px rgba(246, 217, 107, 0.3);
+  flex-shrink: 0;
+}
+
+.photo-uploaded-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.photo-uploaded-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.photo-uploaded-sub {
+  font-size: 10px;
+  color: #a1a1aa;
+}
+
+.photo-uploaded-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.photo-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.photo-action-btn.btn-change {
+  background: rgba(246, 217, 107, 0.15);
+  color: #f6d96b;
+  border: 1px solid rgba(246, 217, 107, 0.3);
+}
+
+.photo-action-btn.btn-change:hover {
+  background: rgba(246, 217, 107, 0.25);
+  transform: translateY(-1px);
+}
+
+.photo-action-btn.btn-delete {
+  background: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.photo-action-btn.btn-delete:hover {
+  background: rgba(239, 68, 68, 0.25);
+  transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Cyber Vector Emblem Grid (4 Columns x 2 Rows)
+   ========================================================================== */
+.emblem-options-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.emblem-btn {
+  background: #141009;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.emblem-btn:hover {
+  background: #1e170d;
+  border-color: rgba(246, 217, 107, 0.4);
+  transform: translateY(-2px);
+}
+
+.emblem-btn.is-selected {
+  background: rgba(246, 217, 107, 0.14);
+  border-color: #f6d96b;
+  box-shadow: 0 0 16px rgba(246, 217, 107, 0.25);
+}
+
+.emblem-svg-icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 0 8px rgba(246, 217, 107, 0.4));
+  transition: transform 0.2s ease;
+}
+
+.emblem-btn:hover .emblem-svg-icon {
+  transform: scale(1.08);
+}
+
+.emblem-svg-icon svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.emblem-name {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.emblem-sub {
+  font-size: 9px;
+  color: #a1a1aa;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+.emblem-btn.is-selected .emblem-name {
+  color: #f6d96b;
+}
+
+.emblem-btn.is-selected .emblem-sub {
+  color: #f9e209;
+}
+
+/* Export Notification */
+.export-notification {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(246, 217, 107, 0.12);
+  border: 1px solid rgba(246, 217, 107, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #ffffff;
+  margin-bottom: 16px;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Action Buttons Group */
+.controls-actions-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.cyber-action-btn {
+  flex: 1;
+  min-width: 170px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 18px;
+  border-radius: 12px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  outline: none;
+}
+
+.cyber-action-btn.btn-primary {
+  background: linear-gradient(135deg, #f9e209, #f6d96b);
+  color: #000000;
+  border: none;
+  box-shadow: 0 4px 18px rgba(249, 226, 9, 0.3);
+}
+
+.cyber-action-btn.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(249, 226, 9, 0.45);
+}
+
+.cyber-action-btn.btn-story {
+  background: #1a140b;
+  color: #f6d96b;
+  border: 1.5px solid #f6d96b;
+}
+
+.cyber-action-btn.btn-story:hover {
+  background: rgba(246, 217, 107, 0.15);
+  transform: translateY(-2px);
+}
+
+.cyber-action-btn.btn-secondary {
+  background: #141009;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.cyber-action-btn.btn-secondary:hover {
+  background: #1e1910;
+  border-color: rgba(246, 217, 107, 0.35);
+  transform: translateY(-2px);
+}
+
+/* Conversion Bridge to Demo Batch */
+.controls-claim-box {
+  background: linear-gradient(135deg, rgba(246, 217, 107, 0.08) 0%, rgba(217, 119, 6, 0.04) 100%);
+  border: 1px dashed rgba(246, 217, 107, 0.4);
+  border-radius: 16px;
+  padding: 18px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.claim-box-left {
+  flex: 1;
+}
+
+.claim-badge {
+  font-family: "Rajdhani", monospace;
+  font-size: 10px;
+  font-weight: 800;
+  color: #f6d96b;
+  letter-spacing: 0.08em;
+  margin-bottom: 4px;
+}
+
+.claim-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 3px;
+}
+
+.claim-desc {
+  font-size: 12px;
+  color: #a1a1aa;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.claim-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f6d96b;
+  color: #000000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-family: "Rajdhani", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.claim-btn:hover {
+  background: #f9e209;
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   PERKS SECTION (Bottom Grid)
+   ========================================================================== */
+.cyber-perks-section {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.perk-card {
+  background: #0d0a06;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 18px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.2s;
+}
+
+.perk-card:hover {
+  border-color: rgba(246, 217, 107, 0.3);
+}
+
+.perk-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(246, 217, 107, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.perk-title {
+  font-family: "Rajdhani", sans-serif;
+  font-size: 16px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+}
+
+.perk-desc {
+  font-size: 13px;
+  color: #a1a1aa;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ==========================================================================
+   RESPONSIVE STYLES
+   ========================================================================== */
+@media (max-width: 1024px) {
+  .cyber-studio-layout {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .cyber-preview-column {
+    order: 1;
+  }
+
+  .cyber-controls-column {
+    order: 2;
+  }
+
+  .cyber-perks-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .cyber-pass-page {
+    padding-top: 165px; /* Matched mobile clearance */
+    padding-bottom: 60px;
+  }
+
+  .controls-card {
+    padding: 24px 18px;
+  }
+
+  .track-options-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .emblem-options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .controls-claim-box {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .claim-btn {
+    justify-content: center;
+  }
+
+  .cyber-action-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .cyber-holographic-card {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .card-student-name {
+    font-size: 21px;
+  }
+
+  .card-avatar-ring {
+    width: 72px;
+    height: 72px;
+  }
+}

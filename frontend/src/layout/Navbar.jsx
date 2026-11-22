@@ -416,6 +416,7 @@ export default function Navbar() {
                       isActive("/our-team-new") ||
                       isActive("/our-team") ||
                       isActive("/sweet-memories") ||
+                      isActive("/cyber-pass") ||
                       activeDropdown === "riseAndShine"
                         ? "text-[#f3cf65] bg-[#f3cf65]/15 font-semibold"
                         : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
@@ -514,6 +515,29 @@ export default function Navbar() {
                             </div>
                             <p className="text-xs text-zinc-400 line-clamp-2 leading-snug mt-0.5">
                               Hackathons, lab workshops &amp; convocation days
+                            </p>
+                          </div>
+                        </Link>
+                        {/* Student Cyber Pass */}
+                        <Link
+                          to="/cyber-pass"
+                          role="menuitem"
+                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f6d96b]/10 group transition-all mt-1 border-t border-[#221a10] pt-2.5"
+                        >
+                          <div className="p-2 rounded-xl bg-[#16120b] border border-[#2a2217] text-[#f6d96b] group-hover:bg-[#f6d96b] group-hover:text-black transition-colors mt-0.5 shrink-0">
+                            <Sparkles className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-sm font-semibold text-zinc-100 group-hover:text-[#f3cf65] transition-colors truncate">
+                                Student Cyber Pass
+                              </span>
+                              <span className="text-[9px] font-mono font-bold bg-[#f3cf65] text-black px-1.5 py-0.5 rounded shrink-0">
+                                3D PASS
+                              </span>
+                            </div>
+                            <p className="text-xs text-zinc-400 line-clamp-2 leading-snug mt-0.5">
+                              Generate your 3D holographic digital ID &amp; Instagram story
                             </p>
                           </div>
                         </Link>
@@ -926,6 +950,20 @@ export default function Navbar() {
                     </span>
                     <ArrowUpRight className="w-3.5 h-3.5 text-zinc-500" />
                   </Link>
+                  <Link
+                    to="/cyber-pass"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between p-2 rounded-lg text-xs text-zinc-300 hover:text-[#f6d96b] hover:bg-[#f6d96b]/10 transition-colors"
+                  >
+                    <span className="flex items-center gap-2">
+                      <Sparkles className="w-3.5 h-3.5 text-[#f6d96b]" />
+                      Student Cyber Pass
+                    </span>
+                    <span className="text-[8px] font-mono font-bold bg-[#f6d96b] text-black px-1 py-0.2 rounded">
+                      3D PASS
+                    </span>
+                  </Link>
+
                 </div>
               )}
             </div>
