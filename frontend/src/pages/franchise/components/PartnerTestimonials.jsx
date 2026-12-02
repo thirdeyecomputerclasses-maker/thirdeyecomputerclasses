@@ -18,7 +18,6 @@ import { fetchMedia, getOptimizedImageUrl } from "../../../services/mediaApi";
 import defaultMayaImg from "../../../assets/franchise/partner_maya_sharma.png";
 import defaultKapilImg from "../../../assets/franchise/partner_kapil_nitharwal.png";
 import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
-import defaultKushalImg from "../../../assets/franchise/partner_kushal_avasthi.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
 import defaultDiyaImg from "../../../assets/mentor_5.png";
 
@@ -100,16 +99,6 @@ export default function PartnerTestimonials() {
     },
     {
       id: 4,
-      slotKey: "franchise_partner_kushal",
-      teamSlotKey: "team_member_11",
-      name: "KUSHAL AVASTHI",
-      branch: "GOPALPURA BRANCH",
-      fallback: defaultKushalImg,
-      role: "Franchise Owner",
-      quote: "I, Kushal Avasthi, the franchise owner of Thirdeye Computer Classes – Gopalpura Branch, am proud to share that our center is running successfully. With quality teaching, practical training, and modern facilities, we are dedicated to providing the best computer education to our students."
-    },
-    {
-      id: 5,
       slotKey: "franchise_partner_vartika",
       teamSlotKey: "team_member_12",
       name: "VARTIKA KUMAWAT",

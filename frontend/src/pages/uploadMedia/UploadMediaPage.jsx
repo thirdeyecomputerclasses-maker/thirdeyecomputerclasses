@@ -59,7 +59,7 @@ const SUPPORTED_PAGES = [
     label: "Franchise",
     path: "/franchise",
     icon: "🏢",
-    desc: "Branches (11), Awards (7), Placement Drives (3), Partner Testimonials (5) & Branch Owner Video Testimonials",
+    desc: "Branches (10), Awards (7), Placement Drives (3), Partner Testimonials (4) & Branch Owner Video Testimonials",
   },
   {
     id: "placements",
@@ -87,7 +87,7 @@ const SUPPORTED_PAGES = [
     label: "Our Team",
     path: "/our-team-new",
     icon: "👥",
-    desc: "The Founders (7), Franchise Owners (5), The Department Ones (13) & Faculties (2) — 27 Slots",
+    desc: "The Founders (7), Franchise Owners (4), The Department Ones (13) & Faculties (2) — 26 Slots",
   },
   {
     id: "certificates",
@@ -786,8 +786,6 @@ const PAIRED_FRANCHISE_SLOTS = {
   franchise_partner_diya: "team_member_9",
   team_member_10: "franchise_partner_raj",
   franchise_partner_raj: "team_member_10",
-  team_member_11: "franchise_partner_kushal",
-  franchise_partner_kushal: "team_member_11",
   team_member_12: "franchise_partner_vartika",
   franchise_partner_vartika: "team_member_12",
 };

@@ -45,7 +45,6 @@ const POPULAR_LOCALITY_CHIPS = [
   { label: "Jagatpura", query: "Jagatpura" },
   { label: "Pratap Nagar", query: "Pratap Nagar" },
   { label: "Vaishali Nagar", query: "Vaishali Nagar" },
-  { label: "Gopalpura", query: "Gopalpura" },
   { label: "Sodala", query: "Sodala" },
   { label: "Jhotwara", query: "Jhotwara" },
   { label: "Vidhyadhar Nagar", query: "Vidhyadhar Nagar" },
@@ -80,7 +79,7 @@ const BRANCH_FINDER_FAQS = [
     category: "pathfinder",
     categoryLabel: "Path Finder & Route",
     question: "How do I reach the campus using public transport like Jaipur Metro, Low-Floor buses, or E-Rickshaws?",
-    answer: "Every branch listed above includes a 'Transit' guide. Campuses like Mansarovar, Sodala, and Gopalpura are within minutes of the Jaipur Metro line, while Sanganer (HQ), Pratap Nagar, Jagatpura, and Vaishali Nagar have continuous connectivity via Low-Floor City Bus routes and E-Rickshaws. Click 'Start Navigation' on any branch card to launch live Google Maps directions."
+    answer: "Every branch listed above includes a 'Transit' guide. Campuses like Mansarovar and Sodala are within minutes of the Jaipur Metro line, while Sanganer (HQ), Pratap Nagar, Jagatpura, Malviya Nagar, and Vaishali Nagar have continuous connectivity via Low-Floor City Bus routes and E-Rickshaws. Click 'Start Navigation' on any branch card to launch live Google Maps directions."
   },
   {
     id: "faq-pf-5",

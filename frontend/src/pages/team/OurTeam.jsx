@@ -25,7 +25,6 @@ import "./OurTeam.css";
 // Real leadership & team assets
 import kapilNitharwalImg from "../../assets/franchise/partner_kapil_nitharwal.png";
 import rajGurjarImg from "../../assets/franchise/partner_raj_gurjar.png";
-import kushalAvasthiImg from "../../assets/franchise/partner_kushal_avasthi.png";
 import vartikaKumawatImg from "../../assets/franchise/partner_vartika_kumawat.png";
 import student1Img from "../../assets/students/student_1.jpg";
 import student2Img from "../../assets/students/student_2.jpg";
@@ -102,7 +101,7 @@ const mentors = [
       "A seasoned leader with 27 years of experience, Sheetal Sharma spearheads Sales and Business Development at Thirdeye. Formerly the Sales & B.D. Head and Franchise Manager at Samyak, she brings unmatched expertise in business expansion and strategic growth. She is an ICF-accredited Life Coach, Corporate Soft Skills Trainer, and an award-winning storyteller.",
   },
 
-  // --- Franchise Owners (8 to 12) ---
+  // --- Franchise Owners (4) ---
   {
     id: 8,
     name: "Kapil Nitharwal",
@@ -129,15 +128,6 @@ const mentors = [
     image: rajGurjarImg,
     description:
       "Raj Gurjar is the franchise owner of Thirdeye Computer Classes – Jhotwara Branch. Delivering expert training, modern facilities, and a relentless focus on practical learning, he drives student success across the industrial and tech corridor.",
-  },
-  {
-    id: 11,
-    name: "Kushal Avasthi",
-    role: "FRANCHISE OWNER / Gopalpura Branch",
-    category: "FRANCHISE OWNER",
-    image: kushalAvasthiImg,
-    description:
-      "Kushal Avasthi is the franchise owner of Thirdeye Computer Classes – Gopalpura Branch. Located right in the heart of Jaipur's premier coaching belt, he is dedicated to delivering the highest caliber of computer education.",
   },
   {
     id: 12,
@@ -778,7 +768,7 @@ export default function OurTeam() {
 
   const franchiseOwnersList = useMemo(
     () =>
-      mentorsList.slice(7, 12).map((m, idx) => ({
+      mentorsList.slice(7, 11).map((m, idx) => ({
         ...m,
         originalIndex: 7 + idx,
       })),
@@ -787,18 +777,18 @@ export default function OurTeam() {
 
   const departmentList = useMemo(
     () =>
-      mentorsList.slice(12, 25).map((m, idx) => ({
+      mentorsList.slice(11, 24).map((m, idx) => ({
         ...m,
-        originalIndex: 12 + idx,
+        originalIndex: 11 + idx,
       })),
     [mentorsList]
   );
 
   const facultiesList = useMemo(
     () =>
-      mentorsList.slice(25).map((m, idx) => ({
+      mentorsList.slice(24).map((m, idx) => ({
         ...m,
-        originalIndex: 25 + idx,
+        originalIndex: 24 + idx,
       })),
     [mentorsList]
   );

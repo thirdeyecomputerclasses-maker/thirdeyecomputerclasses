@@ -20,7 +20,6 @@ import { fetchMedia, getVideoInfo, resolveMediaUrl } from "../../../services/med
 import defaultMayaImg from "../../../assets/franchise/partner_maya_sharma.png";
 import defaultKapilImg from "../../../assets/franchise/partner_kapil_nitharwal.png";
 import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
-import defaultKushalImg from "../../../assets/franchise/partner_kushal_avasthi.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
 import defaultDiyaImg from "../../../assets/mentor_5.png";
 
@@ -76,19 +75,6 @@ const DEFAULT_BRANCH_VIDEOS = [
       "ThirdEye's technology infrastructure and continuous mentor workshops ensure that our Jhotwara branch delivers top-tier corporate training, making it the highest-rated computer institute in North Jaipur.",
     videoUrl: "/assets/webreel.mp4",
     thumbnail: defaultRajImg,
-  },
-  {
-    id: "branch-vid-5",
-    slotKey: "franchise_branch_video_5",
-    ownerName: "Kushal Avasthi",
-    branchName: "Gopalpura Branch, Jaipur",
-    role: "Center Director & Franchise Partner",
-    badge: "Fastest Growing Center",
-    rating: 5,
-    quote:
-      "Located in the education hub of Gopalpura Bypass, ThirdEye's brand reputation and regular MNC hiring drives helped our branch break even within record months with exceptional student satisfaction.",
-    videoUrl: "/assets/webreel.mp4",
-    thumbnail: defaultKushalImg,
   },
   {
     id: "branch-vid-6",

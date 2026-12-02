@@ -80,16 +80,9 @@ const DEFAULT_CENTRES = [
     image: classroomSliceRight,
   },
   {
-    id: "gopalpura",
-    num: "09",
-    name: "Gopalpura",
-    address: "First Floor, Basant Bahar Colony, 30, Gopalpura Bypass Rd, near Cake World, opposite Bhandari Hospital & Research Centre, Muktanand Nagar, Gopal Pura Mode, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302018",
-    mapUrl: "https://maps.app.goo.gl/qNJur1SX36cLo7z37",
-    image: classroomPanoramic,
-  },
-  {
     id: "jhotwara",
-    num: "10",
+    num: "09",
+    slotNum: 10,
     name: "Jhotwara",
     address: "First Floor, Thirdeye Computer Classes, 93, Kalwar Rd, opposite Hotel Regenta Central, Raghunath Puri, Jagannath Puri, Jhotwara, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302012",
     mapUrl: "https://maps.app.goo.gl/9TK52jEhAvqV7x136",
@@ -97,7 +90,8 @@ const DEFAULT_CENTRES = [
   },
   {
     id: "malviya-nagar",
-    num: "11",
+    num: "10",
+    slotNum: 11,
     name: "Malviya Nagar",
     address: "First Floor Sp-1, Apex Circle, Malviya Nagar Industrial Area, Malviya Nagar, Jaipur, Rajasthan 302017",
     mapUrl: "https://maps.google.com/maps?q=26.854658126831055%2C75.82466125488281&z=17&hl=en",
@@ -126,7 +120,7 @@ export default function NetworkCentres() {
 
         setCentres((prev) =>
           prev.map((c, idx) => {
-            const branchNum = idx + 1;
+            const branchNum = c.slotNum || idx + 1;
             if (branchMap[branchNum]) {
               return {
                 ...c,
