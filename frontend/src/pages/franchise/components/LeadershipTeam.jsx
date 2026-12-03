@@ -18,9 +18,7 @@ import mlChaudharyImg from "../../../assets/leadership/ml_chaudhary.png";
 import preetiSharmaImg from "../../../assets/leadership/preeti_sharma.png";
 import puneetSharmaImg from "../../../assets/leadership/puneet_sharma.png";
 import suumitSharmaImg from "../../../assets/leadership/suumit_sharma.png";
-import sheetalSharmaImg from "../../../assets/leadership/sheetal_sharma.png";
 import neelamSharmaImg from "../../../assets/leadership/neelam_sharma.png";
-import muskanAvesthiImg from "../../../assets/leadership/muskan_avesthi.png";
 import khushwangSharmaImg from "../../../assets/leadership/khushwang_sharma.png";
 import shubhamSainiImg from "../../../assets/leadership/shubham_saini.png";
 import amitSainiImg from "../../../assets/leadership/amit_saini.png";
@@ -31,9 +29,9 @@ export default function LeadershipTeam({ onOpenInquiry }) {
   const [activeCategory, setActiveCategory] = useState("all");
 
   const categories = [
-    { id: "all", label: "All Leaders", count: 12, icon: Users },
+    { id: "all", label: "All Leaders", count: 10, icon: Users },
     { id: "board", label: "Executive Board", count: 4, icon: Crown },
-    { id: "growth", label: "Admissions & Placements", count: 4, icon: TrendingUp },
+    { id: "growth", label: "Admissions & Operations", count: 2, icon: TrendingUp },
     { id: "academic", label: "Training & Operations", count: 4, icon: Briefcase }
   ];
 
@@ -87,18 +85,6 @@ export default function LeadershipTeam({ onOpenInquiry }) {
       impact: "Enforces 360° standard operating procedures & center compliance"
     },
     {
-      id: "sheetal-sharma",
-      name: "Sheetal Sharma",
-      role: "SALES & B.D. HEAD",
-      category: "growth",
-      tier: "Executive Head",
-      tag: "27 Years Corporate",
-      focus: "Territory Sales & Expansion",
-      image: sheetalSharmaImg,
-      desc: "27 years of corporate leadership, specialized in franchise growth, territorial market mapping, and high-velocity student enrollment funnels.",
-      impact: "Delivers catchment territory analysis & student admissions roadmaps"
-    },
-    {
       id: "neelam-sharma",
       name: "Neelam Sharma",
       role: "RECRUITMENT HEAD",
@@ -109,18 +95,6 @@ export default function LeadershipTeam({ onOpenInquiry }) {
       image: neelamSharmaImg,
       desc: "Heads centralized admission strategy, student guidance protocols, and master counselor training across all branches.",
       impact: "Trains your front-desk counseling team for 40%+ conversion rates"
-    },
-    {
-      id: "muskan-avesthi",
-      name: "Muskan Avesthi",
-      role: "PLACEMENT MANAGER",
-      category: "growth",
-      tier: "Executive Head",
-      tag: "500+ Recruiter Ties",
-      focus: "Corporate Placements & Drives",
-      image: muskanAvesthiImg,
-      desc: "Directs weekly corporate placement drives, national recruiter relationships, and student interview preparation pipelines.",
-      impact: "Brings Saturday placement drives directly to your enrolled students"
     },
     {
       id: "khushwang-sharma",
@@ -226,7 +200,7 @@ export default function LeadershipTeam({ onOpenInquiry }) {
             </div>
             <div className="leadership-stat-sep" />
             <div className="leadership-stat-pill">
-              <span className="stat-pill-num">12</span>
+              <span className="stat-pill-num">10</span>
               <span className="stat-pill-label">Corporate Heads</span>
             </div>
             <div className="leadership-stat-sep" />

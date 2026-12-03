@@ -5,9 +5,7 @@ import preetiSharmaImg from "../../assets/leadership/preeti_sharma.png";
 import puneetSharmaImg from "../../assets/leadership/puneet_sharma.png";
 import suumitSharmaImg from "../../assets/leadership/suumit_sharma.png";
 import mlChaudharyImg from "../../assets/leadership/ml_chaudhary.png";
-import sheetalSharmaImg from "../../assets/leadership/sheetal_sharma.png";
 import neelamSharmaImg from "../../assets/leadership/neelam_sharma.png";
-import muskanAvesthiImg from "../../assets/leadership/muskan_avesthi.png";
 import khushwangSharmaImg from "../../assets/leadership/khushwang_sharma.png";
 import amitSainiImg from "../../assets/leadership/amit_saini.png";
 import shubhamSainiImg from "../../assets/leadership/shubham_saini.png";
@@ -36,7 +34,7 @@ import student9Img from "../../assets/students/student_9.jpg";
 import student11Img from "../../assets/students/student_11.jpg";
 
 const mentors = [
-  // --- The Founders (1 to 7) ---
+  // --- The Founders (6) ---
   {
     id: 1,
     name: "Suumit Sharrma",
@@ -90,15 +88,6 @@ const mentors = [
     image: mlChaudharyImg,
     description:
       "An enthusiastic person and qualified technical instructor, trained in technical management with incredible contributions to Indian Airforce. An accredited technical safety inspector in technical aviation field, Served with innovative ideas for continuous improvement in technical safety. The recipient of Indian Airforce Commendation was an asset to the service.\n\nHis vision is to develop computer skills in each and every youth and enlighten IT knowledge through the principle of Swami Vivekananda: “Arise, awake and do not stop until the goal is reached.”",
-  },
-  {
-    id: 7,
-    name: "Sheetal Sharma",
-    role: "SALES & B.D. HEAD",
-    category: "BUSINESS LEAD",
-    image: sheetalSharmaImg,
-    description:
-      "A seasoned leader with 27 years of experience, Sheetal Sharma spearheads Sales and Business Development at Thirdeye. Formerly the Sales & B.D. Head and Franchise Manager at Samyak, she brings unmatched expertise in business expansion and strategic growth. She is an ICF-accredited Life Coach, Corporate Soft Skills Trainer, and an award-winning storyteller.",
   },
 
   // --- Franchise Owners (4) ---
@@ -759,7 +748,7 @@ export default function OurTeam() {
 
   const foundersList = useMemo(
     () =>
-      mentorsList.slice(0, 7).map((m, idx) => ({
+      mentorsList.slice(0, 6).map((m, idx) => ({
         ...m,
         originalIndex: idx,
       })),
@@ -768,27 +757,27 @@ export default function OurTeam() {
 
   const franchiseOwnersList = useMemo(
     () =>
-      mentorsList.slice(7, 11).map((m, idx) => ({
+      mentorsList.slice(6, 10).map((m, idx) => ({
         ...m,
-        originalIndex: 7 + idx,
+        originalIndex: 6 + idx,
       })),
     [mentorsList]
   );
 
   const departmentList = useMemo(
     () =>
-      mentorsList.slice(11, 24).map((m, idx) => ({
+      mentorsList.slice(10, 23).map((m, idx) => ({
         ...m,
-        originalIndex: 11 + idx,
+        originalIndex: 10 + idx,
       })),
     [mentorsList]
   );
 
   const facultiesList = useMemo(
     () =>
-      mentorsList.slice(24).map((m, idx) => ({
+      mentorsList.slice(23).map((m, idx) => ({
         ...m,
-        originalIndex: 24 + idx,
+        originalIndex: 23 + idx,
       })),
     [mentorsList]
   );

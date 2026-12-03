@@ -1316,18 +1316,6 @@ const INITIAL_SECTION_SLOTS = [
     thumbnailUrl: "/src/assets/leadership/ml_chaudhary.png",
     isDefault: true,
   },
-  {
-    slotKey: "team_member_7",
-    page: "team",
-    section: "founders",
-    type: "image",
-    title: "Sheetal Sharma — SALES & B.D. HEAD",
-    description: "Sales & B.D. Head card photo in Founders stack",
-    url: "/src/assets/leadership/sheetal_sharma.png",
-    defaultUrl: "/src/assets/leadership/sheetal_sharma.png",
-    thumbnailUrl: "/src/assets/leadership/sheetal_sharma.png",
-    isDefault: true,
-  },
 
   // --- Franchise Owners (Slots 8 to 12) ---
   {
@@ -1636,18 +1624,6 @@ const INITIAL_SECTION_SLOTS = [
     url: "/src/assets/leadership/ml_chaudhary.png",
     defaultUrl: "/src/assets/leadership/ml_chaudhary.png",
     thumbnailUrl: "/src/assets/leadership/ml_chaudhary.png",
-    isDefault: true,
-  },
-  {
-    slotKey: "carousel_mentor_7",
-    page: "team",
-    section: "carousel",
-    type: "image",
-    title: "Sheetal Sharma — Carousel Card Avatar",
-    description: "Sheetal Sharma avatar photo in 'Meet the people behind the learning journey' carousel",
-    url: "/src/assets/leadership/sheetal_sharma.png",
-    defaultUrl: "/src/assets/leadership/sheetal_sharma.png",
-    thumbnailUrl: "/src/assets/leadership/sheetal_sharma.png",
     isDefault: true,
   },
   {

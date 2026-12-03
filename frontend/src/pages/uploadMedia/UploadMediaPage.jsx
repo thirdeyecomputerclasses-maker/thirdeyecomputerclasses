@@ -87,7 +87,7 @@ const SUPPORTED_PAGES = [
     label: "Our Team",
     path: "/our-team-new",
     icon: "👥",
-    desc: "The Founders (7), Franchise Owners (4), The Department Ones (13) & Faculties (2) — 26 Slots",
+    desc: "The Founders (6), Franchise Owners (4), The Department Ones (13) & Faculties (2) — 25 Slots",
   },
   {
     id: "certificates",

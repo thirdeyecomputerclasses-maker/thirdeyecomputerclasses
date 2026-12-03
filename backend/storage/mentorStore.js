@@ -75,25 +75,17 @@ const INITIAL_SEED_MENTORS = [
   },
   {
     id: "seed_8",
-    name: "Sheetal Sharma",
-    designation: "Sales & B.D. Head",
-    category: "faculty",
-    image: "https://ik.imagekit.io/thirdeye/leadership/sheetal_sharma.png",
-    description: "Sales & Business Development Lead driving educational outreach across Rajasthan.",
-    order: 8,
-    isActive: true,
-  },
-  {
-    id: "seed_9",
     name: "Kushwang Sharma",
     designation: "Social Media & Operations",
     category: "faculty",
     image: "https://ik.imagekit.io/thirdeye/leadership/khushwang_sharma.png",
     description: "Social Media Manager & Operations Lead overseeing student digital engagement.",
-    order: 9,
+    order: 8,
     isActive: true,
   },
 ];
+
+let hasCleanedRemovedMentors = false;
 
 let inMemoryMentors = INITIAL_SEED_MENTORS.map((m) => ({
   ...m,
@@ -106,6 +98,12 @@ class MentorStore {
   static async seedIfEmpty() {
     if (getDBStatus()) {
       try {
+        if (!hasCleanedRemovedMentors) {
+          hasCleanedRemovedMentors = true;
+          await Mentor.deleteMany({
+            name: { $regex: /^(sheetal sharma|muskan av[ae]sthi)$/i },
+          });
+        }
         const count = await Mentor.countDocuments();
         if (count === 0 && INITIAL_SEED_MENTORS.length > 0) {
           const docs = INITIAL_SEED_MENTORS.map((m) => {

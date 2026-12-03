@@ -10,7 +10,6 @@ import preetiSharmaWebp from "../../../assets/leadership/preeti_sharma.webp";
 import puneetSharmaImg from "../../../assets/leadership/puneet_sharma.png";
 import suumitSharmaWebp from "../../../assets/leadership/suumit_sharma.webp";
 import neelamSharmaWebp from "../../../assets/leadership/neelam_sharma.webp";
-import sheetalSharmaImg from "../../../assets/leadership/sheetal_sharma.png";
 import khushwangSharmaImg from "../../../assets/leadership/khushwang_sharma.png";
 import student9Img from "../../../assets/students/student_9.jpg";
 import student7Img from "../../../assets/students/student_7.jpg";
@@ -91,16 +90,6 @@ const INITIAL_MEMBERS = [
     defaultImage: student7Img,
   },
   {
-    id: "sheetal-sharma",
-    slotKey: "team_member_7",
-    carouselSlotKey: "carousel_mentor_7",
-    nameMatch: "sheetal",
-    name: "Sheetal Sharma",
-    designation: "Sales & B.D. Head",
-    category: "faculty",
-    defaultImage: sheetalSharmaImg,
-  },
-  {
     id: "khushwang-sharma",
     slotKey: "team_member_5",
     carouselSlotKey: "carousel_mentor_5",
@@ -161,7 +150,6 @@ export default function MentorsCarouselSection() {
             if (lower.includes("neelam")) newMap["neelam"] = resolved;
             if (lower.includes("rahul")) newMap["rahul"] = resolved;
             if (lower.includes("pramendra")) newMap["pramendra"] = resolved;
-            if (lower.includes("sheetal")) newMap["sheetal"] = resolved;
             if (lower.includes("kushwang") || lower.includes("khushwang")) newMap["kushwang"] = resolved;
           }
         });
