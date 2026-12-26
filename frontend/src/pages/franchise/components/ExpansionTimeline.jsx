@@ -15,8 +15,8 @@ import {
 } from "lucide-react";
 
 export default function ExpansionTimeline() {
-  // Default selected bar: Malviya Nagar (Newest 2026 branch)
-  const [activeBar, setActiveBar] = useState(9);
+  // Default selected bar: Brahmpuri / Chandpole (Newest 2026 branch)
+  const [activeBar, setActiveBar] = useState(10);
 
   // Verified Branches + Vision 2028 Target in Chronological Order
   const barData = [
@@ -125,12 +125,23 @@ export default function ExpansionTimeline() {
       id: "malviya-nagar",
       date: "2026",
       branch: "Malviya Nagar",
-      count: 48,
-      heightPercent: 94,
-      isNew: true,
-      milestone: "Branch 10 — Malviya Nagar (Apex Circle) • 2026 Newest Branch",
+      count: 46,
+      heightPercent: 92,
+      milestone: "Branch 10 — Malviya Nagar (Apex Circle)",
       desc: "ThirdEye's premier high-tech branch at Apex Circle, Malviya Nagar Industrial Area, equipped with modern coding pods, CAD/VFX workstations, and corporate placement cells.",
       location: "First Floor Sp-1, Apex Circle, Malviya Nagar Industrial Area, Jaipur 302017",
+      status: "Active Campus"
+    },
+    {
+      id: "brahmpuri-chandpole",
+      date: "2026",
+      branch: "Brahmpuri",
+      count: 49,
+      heightPercent: 97,
+      isNew: true,
+      milestone: "Branch 11 — Brahmpuri / Chandpole (Gangori Bazar) • 2026 Newest Branch",
+      desc: "ThirdEye's newest Walled City campus at Gangori Bazar, Kanwar Nagar led by Divyanshu Agarwal, bringing modern coding, design, and career labs to Central Jaipur.",
+      location: "497, Gangori Bazar Rd, J.D.A. Market, Kanwar Nagar, Jaipur 302001",
       status: "Newest 2026 Launch"
     },
     {
@@ -172,7 +183,7 @@ export default function ExpansionTimeline() {
     }
   };
 
-  const selectedData = barData[activeBar] || barData[8];
+  const selectedData = barData[activeBar] || barData[10];
 
   return (
     <section className="timeline-section" id="timeline">
@@ -189,7 +200,7 @@ export default function ExpansionTimeline() {
         </div>
 
         <p className="timeline-banner-sub">
-          From our very first campus in Sanganer in March 2023 to 15+ running centers across Jaipur including our newest 2026 Sodala branch,
+          From our very first campus in Sanganer in March 2023 to 15+ running centers across Jaipur including our newest 2026 Malviya Nagar &amp; Brahmpuri branches,
           ThirdEye continues its rapid ascension toward 50+ centers across Rajasthan.
         </p>
 

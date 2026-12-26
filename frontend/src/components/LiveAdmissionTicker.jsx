@@ -81,7 +81,7 @@ const RECENT_STUDENTS = [
     avatar: s6,
     action: "joined the weekend batch for",
     course: "Digital Marketing & SEO",
-    location: "Tonk Road Campus",
+    location: "Brahmpuri (Chandpole) Campus",
     timeAgo: "14 mins ago",
     badge: "Batch Reserved",
   },

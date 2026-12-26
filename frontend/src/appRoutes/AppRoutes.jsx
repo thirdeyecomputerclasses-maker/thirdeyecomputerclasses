@@ -35,6 +35,8 @@ const Franchise = React.lazy(() => import("../pages/franchise/Franchise"));
 const ContactPage = React.lazy(() => import("../pages/contact/ContactPage"));
 const JobsAndPlacement = React.lazy(() => import("../pages/placements/JobsAndPlacement"));
 const JobDetailPage = React.lazy(() => import("../pages/placements/JobDetailPage"));
+const CareersPage = React.lazy(() => import("../pages/careers/CareersPage"));
+const CareerDetailPage = React.lazy(() => import("../pages/careers/CareerDetailPage"));
 const Memories = React.lazy(() => import("../pages/Memories/memories"));
 const Review = React.lazy(() => import("../pages/studentReviews/Review"));
 const BlogsPage = React.lazy(() => import("../pages/blogs/BlogsPage"));
@@ -140,6 +142,18 @@ export default function AppRoutes() {
         <Route
           path="contact"
           element={<ContactPage />}
+        />
+        <Route
+          path="careers"
+          element={<CareersPage />}
+        />
+        <Route
+          path="careers/:careerSlug"
+          element={<CareerDetailPage />}
+        />
+        <Route
+          path="work-with-us"
+          element={<CareersPage />}
         />
 
         {/* Certification Dropdown Routes */}

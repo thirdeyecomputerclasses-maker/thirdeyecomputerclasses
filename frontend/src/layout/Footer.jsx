@@ -45,6 +45,7 @@ export default function Footer() {
     { label: "Free Skill Tests", to: "/assessments" },
     { label: "Tech Blogs & Guides", to: "/blogs" },
     { label: "Our Faculty & Team", to: "/our-team-new" },
+    { label: "Careers at ThirdEye", to: "/careers" },
     { label: "Upload & Media Hub", to: "/upload-images" },
     { label: "Contact Us", to: "/contact-us" },
   ];
@@ -361,7 +362,7 @@ export default function Footer() {
         <div className="pt-8 border-t border-[#f6d96b]/15 flex flex-col md:flex-row items-center justify-between gap-5 text-xs sm:text-sm">
           {/* Copyright Notice */}
           <div className="text-zinc-400 text-center md:text-left font-normal">
-            © {new Date().getFullYear()}{" "}
+            © 2015{" "}
             <strong className="text-white font-semibold">ThirdEye Computer Classes</strong>. All
             rights reserved.
           </div>

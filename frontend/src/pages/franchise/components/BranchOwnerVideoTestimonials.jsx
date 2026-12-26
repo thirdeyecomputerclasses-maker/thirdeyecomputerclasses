@@ -23,6 +23,12 @@ import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
 import defaultDiyaImg from "../../../assets/mentor_5.png";
 
+const DIVYANSHU_PLACEHOLDER_THUMB =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#141008"/><circle cx="200" cy="200" r="140" fill="#1e170a" stroke="#f6d96b" stroke-width="6"/><text x="200" y="220" text-anchor="middle" fill="#f6d96b" font-family="Arial, sans-serif" font-size="110" font-weight="bold">DA</text></svg>`
+  );
+
 const DEFAULT_BRANCH_VIDEOS = [
   {
     id: "branch-vid-1",
@@ -89,6 +95,19 @@ const DEFAULT_BRANCH_VIDEOS = [
     videoUrl: "/assets/webreel.mp4",
     thumbnail: defaultVartikaImg,
   },
+  {
+    id: "branch-vid-7",
+    slotKey: "franchise_branch_video_7",
+    ownerName: "Divyanshu Agarwal",
+    branchName: "Brahmpuri Branch, Jaipur",
+    role: "Center Director & Franchise Partner",
+    badge: "Newest Walled City Hub",
+    rating: 5,
+    quote:
+      "Launching ThirdEye Computer Classes in Brahmpuri (Chandpole) has brought industry-grade software, design, and placement training right to the heart of Jaipur. Central support and structured batches have fueled rapid student trust.",
+    videoUrl: "/assets/webreel.mp4",
+    thumbnail: DIVYANSHU_PLACEHOLDER_THUMB,
+  },
 ];
 
 export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
@@ -113,9 +132,18 @@ export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
         );
 
         if (branchSlots.length > 0) {
-          // Merge custom backend items with defaults
+          // Merge custom backend items with defaults matched by slotKey
           const merged = branchSlots.map((item, idx) => {
-            const fallback = DEFAULT_BRANCH_VIDEOS[idx % DEFAULT_BRANCH_VIDEOS.length];
+            const fallback =
+              DEFAULT_BRANCH_VIDEOS.find((d) => d.slotKey === item.slotKey) ||
+              DEFAULT_BRANCH_VIDEOS[idx % DEFAULT_BRANCH_VIDEOS.length];
+            const hasCustomThumb =
+              item.thumbnailUrl &&
+              !item.thumbnailUrl.includes("placeholder") &&
+              !item.thumbnailUrl.includes("divyanshu_placeholder") &&
+              !item.thumbnailUrl.startsWith("/src/");
+            const hasCustomVideo =
+              item.url && !item.isDefault && !item.url.startsWith("/src/");
             return {
               id: item._id || item.slotKey || `dyn-branch-${idx}`,
               slotKey: item.slotKey,
@@ -125,11 +153,10 @@ export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
               badge: item.badge || fallback.badge,
               rating: item.rating || 5,
               quote: item.description || fallback.quote,
-              videoUrl: resolveMediaUrl(item.url) || fallback.videoUrl,
-              thumbnail:
-                item.thumbnailUrl && !item.thumbnailUrl.includes("placeholder")
-                  ? resolveMediaUrl(item.thumbnailUrl)
-                  : fallback.thumbnail,
+              videoUrl: hasCustomVideo ? resolveMediaUrl(item.url) : fallback.videoUrl,
+              thumbnail: hasCustomThumb
+                ? resolveMediaUrl(item.thumbnailUrl)
+                : fallback.thumbnail,
             };
           });
 
@@ -265,7 +292,7 @@ export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
                     alt={`${item.ownerName} - ${item.branchName}`}
                     className="branch-video-poster-img"
                     onError={(e) => {
-                      e.currentTarget.src = defaultMayaImg;
+                      e.currentTarget.src = DIVYANSHU_PLACEHOLDER_THUMB;
                     }}
                   />
                   <div className="branch-video-poster-overlay">

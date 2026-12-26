@@ -1278,8 +1278,8 @@ export default function CyberPassPage() {
             </div>
             <h4 className="perk-title">11 Jaipur Tech Campuses</h4>
             <p className="perk-desc">
-              Your pass links directly with our state-of-the-art facilities across Malviya Nagar,
-              Mansarovar, and beyond.
+              Your pass links directly with our state-of-the-art facilities across Brahmpuri
+              (Chandpole), Malviya Nagar, Mansarovar, and beyond.
             </p>
           </div>
 

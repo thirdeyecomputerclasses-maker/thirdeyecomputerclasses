@@ -81,13 +81,20 @@ export default function AwardsRecognition() {
   const [selectedImageIndex, setSelectedImageIndex] = useState(null);
   const [awardGallery, setAwardGallery] = useState(INITIAL_AWARD_GALLERY);
 
-  // Dynamically load updated award photos from ImageKit
+  // Dynamically load updated award photos from ImageKit (supports both placements and legacy franchise queries)
   useEffect(() => {
-    fetchMedia({ page: "franchise", type: "image" })
-      .then((data) => {
-        if (!data || data.length === 0) return;
+    Promise.all([
+      fetchMedia({ page: "placements", type: "image" }).catch(() => []),
+      fetchMedia({ page: "franchise", type: "image" }).catch(() => []),
+    ])
+      .then(([placementData, franchiseData]) => {
+        const combined = [
+          ...(Array.isArray(placementData) ? placementData : []),
+          ...(Array.isArray(franchiseData) ? franchiseData : []),
+        ];
+        if (combined.length === 0) return;
         const awardMap = {};
-        data.forEach((slot) => {
+        combined.forEach((slot) => {
           if (slot.slotKey?.startsWith("franchise_award_")) {
             const num = parseInt(slot.slotKey.replace("franchise_award_", ""), 10);
             if (num >= 1 && num <= 7 && slot.url) {

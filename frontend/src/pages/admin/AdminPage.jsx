@@ -55,6 +55,12 @@ import {
   deleteJob,
 } from "../../services/jobApi";
 import {
+  getCareers,
+  createCareer,
+  updateCareer,
+  deleteCareer,
+} from "../../services/careerApi";
+import {
   getSubmissions,
   getSubmissionStats,
   updateSubmissionStatus,
@@ -81,6 +87,7 @@ import {
 import { getStoredSession, clearAdminSession } from "../../services/authApi";
 import CourseFormModal from "./components/CourseFormModal";
 import JobFormModal from "./components/JobFormModal";
+import CareerFormModal from "./components/CareerFormModal";
 import BlogFormModal from "./components/BlogFormModal";
 import AssessmentFormModal from "./components/AssessmentFormModal";
 import MentorFormModal from "./components/MentorFormModal";
@@ -125,6 +132,18 @@ export default function AdminPage() {
   const [deletingJob, setDeletingJob] = useState(null);
   const [isJobSaving, setIsJobSaving] = useState(false);
   const [isJobDeleting, setIsJobDeleting] = useState(false);
+
+  // ThirdEye Careers state (MongoDB)
+  const [careers, setCareers] = useState([]);
+  const [isLoadingCareers, setIsLoadingCareers] = useState(true);
+  const [careerSearchQuery, setCareerSearchQuery] = useState("");
+  const [selectedCareerDepartment, setSelectedCareerDepartment] = useState("all");
+  const [isCareerFormOpen, setIsCareerFormOpen] = useState(false);
+  const [editingCareer, setEditingCareer] = useState(null);
+  const [isCareerDeleteOpen, setIsCareerDeleteOpen] = useState(false);
+  const [deletingCareer, setDeletingCareer] = useState(null);
+  const [isCareerSaving, setIsCareerSaving] = useState(false);
+  const [isCareerDeleting, setIsCareerDeleting] = useState(false);
 
   // Form Submissions state (MongoDB)
   const [submissions, setSubmissions] = useState([]);
@@ -220,6 +239,21 @@ export default function AdminPage() {
       });
   };
 
+  // Fetch ThirdEye careers from MongoDB
+  const loadCareers = () => {
+    setIsLoadingCareers(true);
+    getCareers()
+      .then((data) => {
+        setCareers(Array.isArray(data) ? data : []);
+      })
+      .catch((err) => {
+        console.error("Failed to load careers from MongoDB:", err);
+      })
+      .finally(() => {
+        setIsLoadingCareers(false);
+      });
+  };
+
   // Fetch form submissions from MongoDB
   const loadSubmissions = () => {
     setIsLoadingSubmissions(true);
@@ -301,6 +335,7 @@ export default function AdminPage() {
 
     loadCourses();
     loadJobs();
+    loadCareers();
     loadSubmissions();
     loadBlogs();
     loadAssessments();
@@ -582,6 +617,97 @@ export default function AdminPage() {
       alert(`Failed to delete job: ${err.message}`);
     } finally {
       setIsJobDeleting(false);
+    }
+  };
+
+  // -------------------------------------------------------------
+  // THIRDEYE CAREERS HANDLERS & COMPUTED (MONGODB)
+  // -------------------------------------------------------------
+  const filteredCareers = useMemo(() => {
+    return careers.filter((c) => {
+      const matchesDept =
+        selectedCareerDepartment === "all" ||
+        (c.department &&
+          c.department.toLowerCase() === selectedCareerDepartment.toLowerCase());
+      const q = careerSearchQuery.toLowerCase();
+      const matchesSearch =
+        !q ||
+        c.title?.toLowerCase().includes(q) ||
+        c.department?.toLowerCase().includes(q) ||
+        c.branchLocation?.toLowerCase().includes(q) ||
+        c.description?.toLowerCase().includes(q);
+      return matchesDept && matchesSearch;
+    });
+  }, [careers, careerSearchQuery, selectedCareerDepartment]);
+
+  const careerDepartmentsList = useMemo(() => {
+    const set = new Set();
+    careers.forEach((c) => {
+      if (c.department) set.add(c.department);
+    });
+    return ["all", ...Array.from(set)];
+  }, [careers]);
+
+  const totalCareerVacanciesCount = useMemo(() => {
+    return careers.reduce((total, c) => {
+      const num = parseInt(c.openings) || 1;
+      return total + num;
+    }, 0);
+  }, [careers]);
+
+  const handleOpenCreateCareer = () => {
+    setEditingCareer(null);
+    setIsCareerFormOpen(true);
+  };
+
+  const handleOpenEditCareer = (career) => {
+    setEditingCareer(career);
+    setIsCareerFormOpen(true);
+  };
+
+  const handleOpenDeleteCareer = (career) => {
+    setDeletingCareer(career);
+    setIsCareerDeleteOpen(true);
+  };
+
+  const handleSaveCareer = async (careerPayload) => {
+    setIsCareerSaving(true);
+    try {
+      if (editingCareer) {
+        const id = editingCareer._id || editingCareer.id;
+        const updated = await updateCareer(id, careerPayload);
+        setCareers((prev) =>
+          prev.map((c) =>
+            (c._id && c._id === id) || (c.id && c.id === id) ? updated : c
+          )
+        );
+        showToast(`Career opening "${careerPayload.title}" updated in MongoDB!`);
+      } else {
+        const created = await createCareer(careerPayload);
+        setCareers((prev) => [created, ...prev]);
+        showToast(`New ThirdEye opening "${careerPayload.title}" published!`);
+      }
+      setIsCareerFormOpen(false);
+      setEditingCareer(null);
+    } catch (err) {
+      alert(`Failed to save career opening: ${err.message}`);
+    } finally {
+      setIsCareerSaving(false);
+    }
+  };
+
+  const handleConfirmDeleteCareer = async (id) => {
+    setIsCareerDeleting(true);
+    try {
+      await deleteCareer(id);
+      setCareers((prev) => prev.filter((c) => c._id !== id && c.id !== id));
+      showToast("ThirdEye career opening permanently removed.");
+      setIsCareerDeleteOpen(false);
+      setDeletingCareer(null);
+    } catch (err) {
+      alert(`Failed to delete career opening: ${err.message}`);
+    } finally {
+      setIsCareerDeleting(false);
     }
   };
 
@@ -1099,6 +1225,7 @@ export default function AdminPage() {
             <h1 className="admin-title">
               {activeSection === "courses" && "Course Management"}
               {activeSection === "jobs" && "Jobs & Placements Management"}
+              {activeSection === "careers" && "Careers at ThirdEye Management"}
               {activeSection === "blogs" && "Blogs & Content Management System"}
               {activeSection === "assessments" && "Skill Assessments & Quizzes"}
               {activeSection === "forms" && "Website Form Submissions"}
@@ -1111,6 +1238,8 @@ export default function AdminPage() {
                 "Add, edit, and manage all live courses dynamically with ImageKit CDN uploads."}
               {activeSection === "jobs" &&
                 "Add, edit, remove, and manage real-time job openings stored in MongoDB Atlas."}
+              {activeSection === "careers" &&
+                "Publish, edit, pause, or delete internal ThirdEye faculty, counselor, and staff openings."}
               {activeSection === "blogs" &&
                 "Publish and optimize SEO blog posts with automatic Google Docs identification and ImageKit CDN."}
               {activeSection === "assessments" &&
@@ -1133,6 +1262,7 @@ export default function AdminPage() {
                 onClick={() => {
                   if (activeSection === "courses") loadCourses();
                   else if (activeSection === "jobs") loadJobs();
+                  else if (activeSection === "careers") loadCareers();
                   else if (activeSection === "blogs") loadBlogs();
                   else if (activeSection === "assessments") loadAssessments();
                   else if (activeSection === "forms") loadSubmissions();
@@ -1145,6 +1275,7 @@ export default function AdminPage() {
                   className={
                     (activeSection === "courses" && isLoadingCourses) ||
                     (activeSection === "jobs" && isLoadingJobs) ||
+                    (activeSection === "careers" && isLoadingCareers) ||
                     (activeSection === "blogs" && isLoadingBlogs) ||
                     (activeSection === "assessments" && isLoadingAssessments) ||
                     (activeSection === "forms" && isLoadingSubmissions) ||
@@ -1165,6 +1296,12 @@ export default function AdminPage() {
               <button className="admin-add-btn" onClick={handleOpenCreateJob}>
                 <Plus size={18} />
                 <span>Add New Job Opening</span>
+              </button>
+            )}
+            {activeSection === "careers" && canAccessJobs && (
+              <button className="admin-add-btn" onClick={handleOpenCreateCareer}>
+                <Plus size={18} />
+                <span>Add Career Opening</span>
               </button>
             )}
             {activeSection === "blogs" && canAccessBlogs && (
@@ -1228,6 +1365,20 @@ export default function AdminPage() {
               <Briefcase size={18} />
               <span>Job Openings</span>
               <span className="section-count-badge">{jobs.length}</span>
+            </button>
+          )}
+
+          {canAccessJobs && (
+            <button
+              type="button"
+              className={`admin-section-tab-btn ${
+                activeSection === "careers" ? "active" : ""
+              }`}
+              onClick={() => setActiveSection("careers")}
+            >
+              <GraduationCap size={18} />
+              <span>ThirdEye Careers</span>
+              <span className="section-count-badge">{careers.length}</span>
             </button>
           )}
 
@@ -1753,6 +1904,220 @@ export default function AdminPage() {
         )}
 
         {/* ========================================================= */}
+        {/* TAB 2B: THIRDEYE CAREERS MANAGEMENT (MONGODB CRUD)        */}
+        {/* ========================================================= */}
+        {activeSection === "careers" && (
+          <>
+            <div className="admin-metrics-grid">
+              <div className="admin-metric-card">
+                <div className="metric-icon-wrap yellow">
+                  <GraduationCap size={20} />
+                </div>
+                <div className="metric-info">
+                  <span className="metric-val">{careers.length}</span>
+                  <span className="metric-label">ThirdEye Career Roles</span>
+                </div>
+              </div>
+
+              <div className="admin-metric-card">
+                <div className="metric-icon-wrap blue">
+                  <Layers size={20} />
+                </div>
+                <div className="metric-info">
+                  <span className="metric-val">
+                    {Math.max(0, careerDepartmentsList.length - 1)}
+                  </span>
+                  <span className="metric-label">Hiring Departments</span>
+                </div>
+              </div>
+
+              <div className="admin-metric-card">
+                <div className="metric-icon-wrap green">
+                  <Users size={20} />
+                </div>
+                <div className="metric-info">
+                  <span className="metric-val">{totalCareerVacanciesCount}+</span>
+                  <span className="metric-label">Open Campus Positions</span>
+                </div>
+              </div>
+
+              <div className="admin-metric-card">
+                <div className="metric-icon-wrap purple">
+                  <Database size={20} />
+                </div>
+                <div className="metric-info">
+                  <span className="metric-val">MongoDB Atlas</span>
+                  <span className="metric-label">Live Cloud Storage</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="admin-controls-card">
+              <div className="admin-search-wrap">
+                <Search size={18} className="search-icon" />
+                <input
+                  type="text"
+                  placeholder="Search ThirdEye openings by title, department, campus..."
+                  value={careerSearchQuery}
+                  onChange={(e) => setCareerSearchQuery(e.target.value)}
+                />
+                {careerSearchQuery && (
+                  <button
+                    className="search-clear-btn"
+                    onClick={() => setCareerSearchQuery("")}
+                  >
+                    Clear
+                  </button>
+                )}
+              </div>
+
+              <div className="admin-filter-pills">
+                {careerDepartmentsList.map((dept) => (
+                  <button
+                    key={dept}
+                    className={`admin-filter-pill ${
+                      selectedCareerDepartment === dept ? "active" : ""
+                    }`}
+                    onClick={() => setSelectedCareerDepartment(dept)}
+                  >
+                    {dept === "all" ? "All Departments" : dept}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {isLoadingCareers ? (
+              <div className="admin-loading-state">
+                <RefreshCw size={32} className="spin admin-loading-icon" />
+                <p>Loading ThirdEye career openings from MongoDB Atlas...</p>
+              </div>
+            ) : filteredCareers.length > 0 ? (
+              <div className="admin-jobs-grid">
+                {filteredCareers.map((career) => (
+                  <div
+                    key={career._id || career.id}
+                    className={`admin-job-card ${career.isActive === false ? "inactive" : ""}`}
+                  >
+                    <div className="admin-job-top-bar">
+                      <div className="job-tag-group">
+                        <span className="job-category-tag">
+                          {career.department || "Teaching & Faculty"}
+                        </span>
+                        {career.postedDate && (
+                          <span className="job-badge-pill">{career.postedDate}</span>
+                        )}
+                      </div>
+                      <span
+                        className={`job-status-pill ${
+                          career.isActive !== false ? "status-live" : "status-paused"
+                        }`}
+                      >
+                        <span className="status-dot" />
+                        <span>{career.isActive !== false ? "Live" : "Paused"}</span>
+                      </span>
+                    </div>
+
+                    <div className="admin-job-info">
+                      <h3 className="admin-job-title">{career.title}</h3>
+                      <div className="admin-job-company-row">
+                        <span className="company-name">
+                          <Building size={14} />
+                          ThirdEye Internal Team
+                        </span>
+                        <span className="dot-sep">•</span>
+                        <span className="location-name">
+                          <MapPin size={14} />
+                          {career.branchLocation}
+                        </span>
+                      </div>
+
+                      <div className="admin-job-slug-link">
+                        <code>/careers/{career.slug}</code>
+                      </div>
+
+                      <p className="admin-job-desc">
+                        {career.description || "No role summary provided."}
+                      </p>
+
+                      <div className="admin-job-meta-row">
+                        <span className="job-meta-pill salary">
+                          <Banknote size={14} />
+                          <span>{career.salary || "Competitive Package"}</span>
+                        </span>
+                        <span className="job-meta-pill">
+                          <Users size={14} />
+                          <span>{career.openings || "1 Vacancy"}</span>
+                        </span>
+                        <span className="job-meta-pill">
+                          <Clock size={14} />
+                          <span>{career.experience || "1 – 3 Years"}</span>
+                        </span>
+                        <span className="job-meta-pill">
+                          <span>🏷 {career.employmentType || "Full Time"}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="admin-job-actions">
+                      <Link
+                        to={`/careers/${career.slug}`}
+                        className="admin-action-btn view"
+                        title="View live career page"
+                      >
+                        <ExternalLink size={15} />
+                        <span>Live Page</span>
+                      </Link>
+
+                      <div className="admin-action-group">
+                        <button
+                          type="button"
+                          className="admin-action-btn edit"
+                          onClick={() => handleOpenEditCareer(career)}
+                          title="Edit career opening"
+                        >
+                          <Edit2 size={15} />
+                          <span>Edit</span>
+                        </button>
+                        <button
+                          type="button"
+                          className="admin-action-btn delete"
+                          onClick={() => handleOpenDeleteCareer(career)}
+                          title="Delete career opening"
+                        >
+                          <Trash2 size={15} />
+                          <span>Delete</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="admin-empty-state">
+                <div className="empty-icon-wrap">
+                  <GraduationCap size={36} />
+                </div>
+                <h3>No ThirdEye career openings found</h3>
+                <p>
+                  {careerSearchQuery
+                    ? `No career roles matching "${careerSearchQuery}". Try clearing your search.`
+                    : "No ThirdEye career postings yet. Add your first faculty or staff opening now."}
+                </p>
+                <div className="empty-actions">
+                  <button
+                    className="empty-btn-primary"
+                    onClick={handleOpenCreateCareer}
+                  >
+                    <Plus size={16} />
+                    <span>Post First ThirdEye Career</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+
+        {/* ========================================================= */}
         {/* TAB 3: FORM SUBMISSIONS & LEADS (MONGODB)                 */}
         {/* ========================================================= */}
         {activeSection === "forms" && (
@@ -1870,6 +2235,13 @@ export default function AdminPage() {
                 >
                   Job Applications ({submissions.filter((s) => s.formType === "job_application").length})
                 </button>
+                <button
+                  type="button"
+                  className={`admin-filter-pill ${selectedFormType === "career_application" ? "active" : ""}`}
+                  onClick={() => setSelectedFormType("career_application")}
+                >
+                  ThirdEye Careers ({submissions.filter((s) => s.formType === "career_application").length})
+                </button>
               </div>
 
               {/* Status Filter */}
@@ -1904,6 +2276,8 @@ export default function AdminPage() {
                       ? "Franchise Application"
                       : sub.formType === "job_application"
                       ? "Job Application"
+                      : sub.formType === "career_application"
+                      ? "ThirdEye Career"
                       : "Contact Inquiry";
 
                   const typeColorClass =
@@ -1911,7 +2285,7 @@ export default function AdminPage() {
                       ? "type-course"
                       : sub.formType === "franchise"
                       ? "type-franchise"
-                      : sub.formType === "job_application"
+                      : sub.formType === "job_application" || sub.formType === "career_application"
                       ? "type-job"
                       : "type-contact";
 
@@ -1923,7 +2297,7 @@ export default function AdminPage() {
                           <span className={`submission-type-tag ${typeColorClass}`}>
                             {sub.formType === "course_inquiry" && <GraduationCap size={12} />}
                             {sub.formType === "franchise" && <Building size={12} />}
-                            {sub.formType === "job_application" && <Briefcase size={12} />}
+                            {(sub.formType === "job_application" || sub.formType === "career_application") && <Briefcase size={12} />}
                             {sub.formType === "contact" && <Mail size={12} />}
                             <span>{typeLabel}</span>
                           </span>
@@ -2040,18 +2414,24 @@ export default function AdminPage() {
                         </div>
                       )}
 
-                      {sub.formType === "job_application" && (
+                      {(sub.formType === "job_application" || sub.formType === "career_application") && (
                         <div className="submission-meta-strip">
                           <div className="sub-meta-cell">
                             <span className="meta-cell-title">Applied Role</span>
                             <span className="meta-cell-val highlight">
-                              {sub.jobTitle || "Corporate Opening"}
+                              {sub.jobTitle || (sub.formType === "career_application" ? "ThirdEye Internal Role" : "Corporate Opening")}
                             </span>
                           </div>
                           {sub.company && (
                             <div className="sub-meta-cell">
-                              <span className="meta-cell-title">Company</span>
+                              <span className="meta-cell-title">{sub.formType === "career_application" ? "Team / Dept" : "Company"}</span>
                               <span className="meta-cell-val">{sub.company}</span>
+                            </div>
+                          )}
+                          {sub.preferredBranch && sub.formType === "career_application" && (
+                            <div className="sub-meta-cell">
+                              <span className="meta-cell-title">Preferred Campus</span>
+                              <span className="meta-cell-val">{sub.preferredBranch}</span>
                             </div>
                           )}
                           {(sub.resumeUrl || sub.resumeFileName) && (
@@ -2085,7 +2465,7 @@ export default function AdminPage() {
                         <div className="submission-message-box">
                           <div className="message-box-header">
                             <MessageSquare size={13} />
-                            <span>{sub.formType === "job_application" ? "Cover Letter / Note:" : "Inquiry Message:"}</span>
+                            <span>{(sub.formType === "job_application" || sub.formType === "career_application") ? "Cover Letter / Note:" : "Inquiry Message:"}</span>
                           </div>
                           <p className="message-box-body">
                             {sub.message || sub.coverLetter}
@@ -2930,6 +3310,20 @@ export default function AdminPage() {
         isSaving={isJobSaving}
       />
 
+      {/* ThirdEye Career Form Modal (MongoDB) */}
+      <CareerFormModal
+        key={
+          editingCareer?._id ||
+          editingCareer?.id ||
+          (isCareerFormOpen ? "career-open" : "career-closed")
+        }
+        isOpen={isCareerFormOpen}
+        career={editingCareer}
+        onClose={() => setIsCareerFormOpen(false)}
+        onSave={handleSaveCareer}
+        isSaving={isCareerSaving}
+      />
+
       {/* Delete Confirmation Modal for Course */}
       <DeleteConfirmModal
         isOpen={isCourseDeleteOpen}
@@ -2948,6 +3342,16 @@ export default function AdminPage() {
         onClose={() => setIsJobDeleteOpen(false)}
         onConfirm={handleConfirmDeleteJob}
         isDeleting={isJobDeleting}
+      />
+
+      {/* Delete Confirmation Modal for ThirdEye Career */}
+      <DeleteConfirmModal
+        isOpen={isCareerDeleteOpen}
+        item={deletingCareer}
+        itemType="ThirdEye Career Opening"
+        onClose={() => setIsCareerDeleteOpen(false)}
+        onConfirm={handleConfirmDeleteCareer}
+        isDeleting={isCareerDeleting}
       />
 
       {/* Delete Confirmation Modal for Form Submission */}

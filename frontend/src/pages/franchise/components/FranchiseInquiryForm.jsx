@@ -19,10 +19,7 @@ import {
 import { createSubmission } from "../../../services/submissionApi";
 
 const INVESTMENT_OPTIONS = [
-  { value: "Below 10 Lakhs", label: "Below ₹10 Lakhs" },
-  { value: "10-15 Lakhs", label: "₹10 Lakhs – ₹15 Lakhs", badge: "Recommended" },
-  { value: "15-25 Lakhs", label: "₹15 Lakhs – ₹25 Lakhs" },
-  { value: "25+ Lakhs", label: "₹25+ Lakhs (Multi-Unit Master)" }
+  { value: "15-20 Lakhs", label: "₹15 Lakhs – ₹20 Lakhs", badge: "Standard Model" }
 ];
 
 const BACKGROUND_OPTIONS = [
@@ -33,18 +30,39 @@ const BACKGROUND_OPTIONS = [
   { value: "First-time Entrepreneur", label: "First-Time Entrepreneur" }
 ];
 
+const FRANCHISE_WHATSAPP_NUMBER = "917413880666";
+
+const buildFranchiseWhatsAppUrl = (data) => {
+  const lines = [
+    "Hello ThirdEye Franchise Expansion Desk,",
+    "",
+    "*New Franchise Application Details:*",
+    `• *Full Name:* ${data.fullName.trim()}`,
+    `• *Mobile Number:* ${data.phone.trim()}`,
+    `• *Email:* ${data.email.trim()}`,
+    `• *Target City / District:* ${data.city.trim()}`,
+    `• *Investment Capacity:* ${data.investment}`,
+    `• *Current Background:* ${data.background}`,
+  ];
+  if (data.message.trim()) {
+    lines.push(`• *Notes / Location Details:* ${data.message.trim()}`);
+  }
+  return `https://wa.me/${FRANCHISE_WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+};
+
 export default function FranchiseInquiryForm({ formRef }) {
   const [formData, setFormData] = useState({
     fullName: "",
     phone: "",
     email: "",
     city: "",
-    investment: "10-15 Lakhs",
+    investment: "15-20 Lakhs",
     background: "Business Owner",
     message: ""
   });
 
   const [submitted, setSubmitted] = useState(false);
+  const [submittedWhatsAppUrl, setSubmittedWhatsAppUrl] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [openDropdown, setOpenDropdown] = useState(null);
 
@@ -57,6 +75,12 @@ export default function FranchiseInquiryForm({ formRef }) {
     e.preventDefault();
     setIsSubmitting(true);
 
+    const waUrl = buildFranchiseWhatsAppUrl(formData);
+    setSubmittedWhatsAppUrl(waUrl);
+
+    // Open synchronously inside the submit gesture so browsers do not block the WhatsApp redirect
+    const waTab = window.open(waUrl, "_blank", "noopener,noreferrer");
+
     try {
       await createSubmission({
         formType: "franchise",
@@ -68,12 +92,15 @@ export default function FranchiseInquiryForm({ formRef }) {
         background: formData.background,
         message: formData.message.trim(),
       });
-      setSubmitted(true);
     } catch (err) {
       console.warn("MongoDB submission warning:", err.message);
-      setSubmitted(true);
     } finally {
+      setSubmitted(true);
       setIsSubmitting(false);
+      // Fallback redirect in current tab if popup blocker prevented new tab opening
+      if (!waTab) {
+        window.location.href = waUrl;
+      }
     }
   };
 
@@ -153,17 +180,32 @@ export default function FranchiseInquiryForm({ formRef }) {
                   </div>
                 </div>
 
+                {submittedWhatsAppUrl && (
+                  <a
+                    href={submittedWhatsAppUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="form-submit-btn"
+                    style={{ textDecoration: "none", marginBottom: "12px" }}
+                  >
+                    <Phone size={17} />
+                    <span>Continue on WhatsApp (+91 74138 80666)</span>
+                    <ArrowRight size={17} />
+                  </a>
+                )}
+
                 <button 
                   type="button" 
                   className="reset-form-btn"
                   onClick={() => {
                     setSubmitted(false);
+                    setSubmittedWhatsAppUrl("");
                     setFormData({
                       fullName: "",
                       phone: "",
                       email: "",
                       city: "",
-                      investment: "10-15 Lakhs",
+                      investment: "15-20 Lakhs",
                       background: "Business Owner",
                       message: ""
                     });

@@ -121,7 +121,7 @@ const INITIAL_SECTION_SLOTS = [
     section: "branches",
     type: "image",
     title: "Branch 08 — Raja Park (Commercial Complex)",
-    description: "Raja Park center campus photo featured in the 10 Running Centers 3D carousel.",
+    description: "Raja Park center campus photo featured in the Running Centers 3D carousel.",
     url: "/src/assets/classroom_slice_right.webp",
     defaultUrl: "/src/assets/classroom_slice_right.webp",
     thumbnailUrl: "/src/assets/classroom_slice_right.webp",
@@ -133,7 +133,7 @@ const INITIAL_SECTION_SLOTS = [
     section: "branches",
     type: "image",
     title: "Branch 09 — Jhotwara (Kalwar Road Junction)",
-    description: "Jhotwara center campus photo featured in the 10 Running Centers 3D carousel.",
+    description: "Jhotwara center campus photo featured in the Running Centers 3D carousel.",
     url: "/src/assets/classroom_slice_left.webp",
     defaultUrl: "/src/assets/classroom_slice_left.webp",
     thumbnailUrl: "/src/assets/classroom_slice_left.webp",
@@ -149,6 +149,18 @@ const INITIAL_SECTION_SLOTS = [
     url: "/src/assets/classroom_slice_right.webp",
     defaultUrl: "/src/assets/classroom_slice_right.webp",
     thumbnailUrl: "/src/assets/classroom_slice_right.webp",
+    isDefault: true,
+  },
+  {
+    slotKey: "franchise_branch_12",
+    page: "franchise",
+    section: "branches",
+    type: "image",
+    title: "Branch 11 — Brahmpuri / Chandpole (Gangori Bazar)",
+    description: "Brahmpuri (Chandpole) center campus photo featured in the Running Centers 3D carousel.",
+    url: "/src/assets/classroom_panoramic.png",
+    defaultUrl: "/src/assets/classroom_panoramic.png",
+    thumbnailUrl: "/src/assets/classroom_panoramic.png",
     isDefault: true,
   },
 
@@ -235,13 +247,29 @@ const INITIAL_SECTION_SLOTS = [
     thumbnailUrl: "/src/assets/franchise/partner_vartika_kumawat.png",
     isDefault: true,
   },
+  {
+    slotKey: "franchise_branch_video_7",
+    page: "franchise",
+    section: "branch_testimonials",
+    type: "video",
+    title: "Divyanshu Agarwal — Brahmpuri Branch Director Video Testimonial",
+    ownerName: "Divyanshu Agarwal",
+    branchName: "Brahmpuri Branch",
+    badge: "Newest Walled City Hub",
+    rating: 5,
+    description: "Launching ThirdEye Computer Classes in Brahmpuri (Chandpole) has brought industry-grade software, design, and placement training to Central Jaipur.",
+    url: "/assets/webreel.mp4",
+    defaultUrl: "/assets/webreel.mp4",
+    thumbnailUrl: "",
+    isDefault: true,
+  },
 
   // ------------------------------------------
-  // Franchise — Awards & Industry Recognition (7 Slots)
+  // Jobs & Placements — Awards & Industry Recognition (7 Slots, migrated from Franchise)
   // ------------------------------------------
   {
     slotKey: "franchise_award_1",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "Best Tech Institute Award — Poornima University (Suumit Sharrma)",
@@ -253,7 +281,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_2",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "Academic Excellence Honors — Poornima College (Preeti Sharma)",
@@ -265,7 +293,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_3",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "Annual Stage Convocation & Graduation Ceremony",
@@ -277,7 +305,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_4",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "Best SAP Training Institute — ICFAI Global University",
@@ -289,7 +317,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_5",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "National Media Acclaim — 'Skill-Based Education Begins'",
@@ -301,7 +329,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_6",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "Campus Inauguration & Dignitary Ribbon Cutting",
@@ -313,7 +341,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_award_7",
-    page: "franchise",
+    page: "placements",
     section: "awards",
     type: "image",
     title: "State Education Forum Leadership Felicitation",
@@ -325,11 +353,11 @@ const INITIAL_SECTION_SLOTS = [
   },
 
   // ------------------------------------------
-  // Franchise — Placement Drive Photos (3 Slots)
+  // Jobs & Placements — Placement Drive Photos (3 Slots, migrated from Franchise)
   // ------------------------------------------
   {
     slotKey: "franchise_placement_1",
-    page: "franchise",
+    page: "placements",
     section: "placement_drive",
     type: "image",
     title: "Placement Drive #1 — 1-on-1 Technical Evaluation",
@@ -341,7 +369,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_placement_2",
-    page: "franchise",
+    page: "placements",
     section: "placement_drive",
     type: "image",
     title: "Placement Drive #2 — Corporate Recruiter HR Panel",
@@ -353,7 +381,7 @@ const INITIAL_SECTION_SLOTS = [
   },
   {
     slotKey: "franchise_placement_3",
-    page: "franchise",
+    page: "placements",
     section: "placement_drive",
     type: "image",
     title: "Placement Drive #3 — Student Registration & Counseling Desk",
@@ -425,6 +453,18 @@ const INITIAL_SECTION_SLOTS = [
     url: "/src/assets/mentor_5.png",
     defaultUrl: "/src/assets/mentor_5.png",
     thumbnailUrl: "/src/assets/mentor_5.png",
+    isDefault: true,
+  },
+  {
+    slotKey: "franchise_partner_divyanshu",
+    page: "franchise",
+    section: "partner_testimonials",
+    type: "image",
+    title: "Divyanshu Agarwal — Brahmpuri Branch Director",
+    description: "Photo of Divyanshu Agarwal, franchise center owner of Brahmpuri (Chandpole) Branch.",
+    url: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23141008%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22140%22%20fill%3D%22%231e170a%22%20stroke%3D%22%23f6d96b%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6d96b%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%22110%22%20font-weight%3D%22bold%22%3EDA%3C%2Ftext%3E%3C%2Fsvg%3E",
+    defaultUrl: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23141008%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22140%22%20fill%3D%22%231e170a%22%20stroke%3D%22%23f6d96b%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6d96b%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%22110%22%20font-weight%3D%22bold%22%3EDA%3C%2Ftext%3E%3C%2Fsvg%3E",
+    thumbnailUrl: "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20400%22%3E%3Crect%20width%3D%22400%22%20height%3D%22400%22%20fill%3D%22%23141008%22%2F%3E%3Ccircle%20cx%3D%22200%22%20cy%3D%22200%22%20r%3D%22140%22%20fill%3D%22%231e170a%22%20stroke%3D%22%23f6d96b%22%20stroke-width%3D%226%22%2F%3E%3Ctext%20x%3D%22200%22%20y%3D%22220%22%20text-anchor%3D%22middle%22%20fill%3D%22%23f6d96b%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%22110%22%20font-weight%3D%22bold%22%3EDA%3C%2Ftext%3E%3C%2Fsvg%3E",
     isDefault: true,
   },
 
@@ -1249,8 +1289,8 @@ const INITIAL_SECTION_SLOTS = [
     page: "team",
     section: "founders",
     type: "image",
-    title: "Suumit Sharrma — Chief Operating Officer",
-    description: "Chief Operating Officer card photo in Founders stack",
+    title: "Suumit Sharrma — Chair Person",
+    description: "Chair Person card photo in Founders stack",
     url: "/src/assets/leadership/suumit_sharma.png",
     defaultUrl: "/src/assets/leadership/suumit_sharma.png",
     thumbnailUrl: "/src/assets/leadership/suumit_sharma.png",
@@ -1285,8 +1325,8 @@ const INITIAL_SECTION_SLOTS = [
     page: "team",
     section: "founders",
     type: "image",
-    title: "Neelam Sharma — RECRUITMENT HEAD",
-    description: "Recruitment Head card photo in Founders stack",
+    title: "Neelam Sharma — Chief Executive Director",
+    description: "Chief Executive Director card photo in Founders stack",
     url: "/src/assets/leadership/neelam_sharma.png",
     defaultUrl: "/src/assets/leadership/neelam_sharma.png",
     thumbnailUrl: "/src/assets/leadership/neelam_sharma.png",
@@ -1297,8 +1337,8 @@ const INITIAL_SECTION_SLOTS = [
     page: "team",
     section: "founders",
     type: "image",
-    title: "Kushwang Sharma — Social Media Manager",
-    description: "Social Media Manager card photo in Founders stack",
+    title: "Kushwang Sharma — Chief Marketing Officer (CMO)",
+    description: "Chief Marketing Officer (CMO) card photo in Founders stack",
     url: "/src/assets/leadership/khushwang_sharma.png",
     defaultUrl: "/src/assets/leadership/khushwang_sharma.png",
     thumbnailUrl: "/src/assets/leadership/khushwang_sharma.png",
@@ -2082,6 +2122,50 @@ class MediaStore {
           await Media.bulkWrite(bulkOps, { ordered: false });
         }
 
+        // One-time reset of the 7 preset certificates to clean partner images (without ThirdEye logo uploads)
+        const resetMarkerKey = "__migration_cert_reset_v1";
+        const alreadyReset = await Media.findOne({ slotKey: resetMarkerKey }).lean();
+        if (!alreadyReset) {
+          const presetCertSlots = INITIAL_SECTION_SLOTS.filter(
+            (s) => s.page === "certificates"
+          );
+          if (presetCertSlots.length > 0) {
+            await Media.bulkWrite(
+              presetCertSlots.map((slot) => ({
+                updateOne: {
+                  filter: { slotKey: slot.slotKey },
+                  update: {
+                    $set: {
+                      url: slot.defaultUrl,
+                      thumbnailUrl: slot.defaultUrl,
+                      fileId: "",
+                      isDefault: true,
+                      updatedAt: new Date(),
+                    },
+                  },
+                },
+              })),
+              { ordered: false }
+            );
+          }
+          await Media.updateOne(
+            { slotKey: resetMarkerKey },
+            {
+              $setOnInsert: {
+                slotKey: resetMarkerKey,
+                page: "general",
+                section: "system",
+                type: "image",
+                title: "System Migration Marker",
+                url: "done",
+                defaultUrl: "done",
+                isDefault: true,
+              },
+            },
+            { upsert: true }
+          );
+        }
+
         // Sync inMemorySlots with the latest MongoDB records
         const allDocs = await Media.find({ slotKey: { $in: validSlotKeys } }).lean();
         allDocs.forEach((doc) => {
@@ -2122,7 +2206,13 @@ class MediaStore {
 
     if (getDBStatus()) {
       try {
-        const filter = { slotKey: { $exists: true, $ne: "", $nin: ["about_team_photo", "franchise_founder"] } };
+        const filter = {
+          slotKey: {
+            $exists: true,
+            $ne: "",
+            $nin: ["about_team_photo", "franchise_founder", "__migration_cert_reset_v1"],
+          },
+        };
         if (page && page !== "all") filter.page = page;
         if (type && type !== "all") filter.type = type;
 
@@ -2131,7 +2221,13 @@ class MediaStore {
           const map = new Map();
           results.forEach((item) => {
             const sanitized = sanitizeMedia(item);
-            if (sanitized.slotKey === "about_team_photo" || sanitized.slotKey === "franchise_founder") return;
+            if (
+              sanitized.slotKey === "about_team_photo" ||
+              sanitized.slotKey === "franchise_founder" ||
+              sanitized.slotKey?.startsWith("__migration_")
+            ) {
+              return;
+            }
             const existing = map.get(sanitized.slotKey);
             if (!existing || (!sanitized.isDefault && existing.isDefault)) {
               map.set(sanitized.slotKey, sanitized);

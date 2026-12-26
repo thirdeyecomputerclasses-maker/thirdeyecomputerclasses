@@ -97,6 +97,15 @@ const DEFAULT_CENTRES = [
     mapUrl: "https://maps.google.com/maps?q=26.854658126831055%2C75.82466125488281&z=17&hl=en",
     image: classroomSliceRight,
   },
+  {
+    id: "brahmpuri-chandpole",
+    num: "11",
+    slotNum: 12,
+    name: "Brahmpuri (Chandpole)",
+    address: "497, Gangori Bazar Rd, Gangori Bazaar, J.D.A. Market, Kanwar Nagar, Jaipur, Jaipur Nagar Nigam Area, Rajasthan 302001",
+    mapUrl: "https://maps.app.goo.gl/E1JmY27xDhK2cVXh6",
+    image: classroomPanoramic,
+  },
 ];
 
 export default function NetworkCentres() {

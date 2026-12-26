@@ -565,6 +565,7 @@ export default function Navbar() {
                       isActive("/trusted-computer-classes-in-jaipur") ||
                       isActive("/about-us") ||
                       isActive("/contact-us") ||
+                      location.pathname.startsWith("/careers") ||
                       activeDropdown === "company"
                         ? "text-[#f3cf65] bg-[#f3cf65]/15 font-semibold"
                         : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
@@ -642,6 +643,29 @@ export default function Navbar() {
                             </div>
                             <p className="text-xs text-zinc-400 line-clamp-2 leading-snug mt-0.5">
                               Locate 15+ Jaipur campuses (and counting..) with live routes
+                            </p>
+                          </div>
+                        </Link>
+
+                        <Link
+                          to="/careers"
+                          role="menuitem"
+                          className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#f6d96b]/10 group transition-all mt-1"
+                        >
+                          <div className="p-2 rounded-xl bg-[#16120b] border border-[#2a2217] text-[#f6d96b] group-hover:bg-[#f6d96b] group-hover:text-black transition-colors mt-0.5 shrink-0">
+                            <Briefcase className="w-4 h-4" />
+                          </div>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center justify-between gap-2">
+                              <span className="text-sm font-semibold text-zinc-100 group-hover:text-[#f6d96b] transition-colors truncate">
+                                Careers at ThirdEye
+                              </span>
+                              <span className="text-[9px] font-mono font-bold bg-[#f6d96b]/20 text-[#f6d96b] border border-[#f6d96b]/30 px-1.5 py-0.5 rounded shrink-0">
+                                HIRING
+                              </span>
+                            </div>
+                            <p className="text-xs text-zinc-400 line-clamp-2 leading-snug mt-0.5">
+                              Join our faculty, counseling &amp; leadership teams in Jaipur
                             </p>
                           </div>
                         </Link>
@@ -1013,6 +1037,16 @@ export default function Navbar() {
                     <span>Nearest Branch Finder</span>
                     <span className="text-[9px] font-mono bg-[#f6d96b] text-black px-1.5 py-0.2 rounded font-bold">
                       MAPS
+                    </span>
+                  </Link>
+                  <Link
+                    to="/careers"
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="flex items-center justify-between p-2 rounded-lg text-xs text-zinc-300 hover:text-[#f6d96b] hover:bg-[#f6d96b]/10 transition-colors"
+                  >
+                    <span>Careers at ThirdEye</span>
+                    <span className="text-[9px] font-mono bg-[#f6d96b]/20 text-[#f6d96b] border border-[#f6d96b]/30 px-1.5 py-0.2 rounded font-bold">
+                      HIRING
                     </span>
                   </Link>
                 </div>

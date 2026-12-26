@@ -21,23 +21,37 @@ import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
 import defaultDiyaImg from "../../../assets/mentor_5.png";
 
+const DIVYANSHU_PLACEHOLDER_PHOTO =
+  "data:image/svg+xml;utf8," +
+  encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><rect width="400" height="400" fill="#141008"/><circle cx="200" cy="200" r="140" fill="#1e170a" stroke="#f6d96b" stroke-width="6"/><text x="200" y="220" text-anchor="middle" fill="#f6d96b" font-family="Arial, sans-serif" font-size="110" font-weight="bold">DA</text></svg>`
+  );
+
 export default function PartnerTestimonials() {
   const [activeIdx, setActiveIdx] = useState(0);
   const [dynamicMedia, setDynamicMedia] = useState({});
 
-  // Auto-fetch franchise owners: fetches both Franchise & Team page slots so double uploading is prohibited!
+  // Auto-fetch franchise owners: fetches Franchise image/video slots & Team slots so uploading once syncs automatically!
   useEffect(() => {
     let isMounted = true;
     Promise.all([
       fetchMedia({ page: "franchise", type: "image" }).catch(() => []),
+      fetchMedia({ page: "franchise", type: "video" }).catch(() => []),
       fetchMedia({ page: "team", type: "image" }).catch(() => [])
     ])
-      .then(([franchiseRes, teamRes]) => {
+      .then(([franchiseRes, franchiseVideosRes, teamRes]) => {
         if (!isMounted) return;
         const map = {};
         const franchiseList = Array.isArray(franchiseRes) ? franchiseRes : (franchiseRes?.data || franchiseRes?.media || []);
+        const videoList = Array.isArray(franchiseVideosRes) ? franchiseVideosRes : (franchiseVideosRes?.data || franchiseVideosRes?.media || []);
         const teamList = Array.isArray(teamRes) ? teamRes : (teamRes?.data || teamRes?.media || []);
-        
+
+        videoList.forEach((v) => {
+          if (v?.slotKey && v?.thumbnailUrl && !v.thumbnailUrl.includes("divyanshu_placeholder")) {
+            map[`${v.slotKey}_thumb`] = v.thumbnailUrl;
+          }
+        });
+
         [...franchiseList, ...teamList].forEach((item) => {
           if (item?.slotKey && item?.url) {
             // Prioritize custom uploads over defaults
@@ -106,15 +120,35 @@ export default function PartnerTestimonials() {
       fallback: defaultVartikaImg,
       role: "Franchise Owner",
       quote: "I, Vartika, the franchise owner of Thirdeye Computer Classes – Mansarovar Branch, am delighted to share that our center is running successfully. With expert faculty, practical learning, and modern facilities, we are committed to providing high-quality computer education to all our students."
+    },
+    {
+      id: 5,
+      slotKey: "franchise_partner_divyanshu",
+      videoThumbKey: "franchise_branch_video_7_thumb",
+      name: "DIVYANSHU AGARWAL",
+      branch: "BRAHMPURI BRANCH",
+      fallback: DIVYANSHU_PLACEHOLDER_PHOTO,
+      role: "Franchise Owner",
+      quote: "I, Divyanshu Agarwal, the franchise owner of Thirdeye Computer Classes – Brahmpuri Branch (Chandpole), am proud to bring ThirdEye's industry-focused IT training and 100% placement support to Central Jaipur. With practical workstation labs and structured mentorship, our students are building rewarding careers."
     }
   ];
 
   const resolvePartnerPhoto = (t) => {
-    // Automatically use photo uploaded in Team page franchise owners stack if present
+    // Automatically use photo uploaded in Team page or Branch Video thumbnail if present
     const teamUrl = t.teamSlotKey ? dynamicMedia[t.teamSlotKey] : null;
     const franchiseUrl = dynamicMedia[t.slotKey];
-    const rawUrl = teamUrl || franchiseUrl || t.fallback;
-    return getOptimizedImageUrl(rawUrl, 380, 80);
+    const videoThumb = t.videoThumbKey ? dynamicMedia[t.videoThumbKey] : null;
+    const rawUrl =
+      (teamUrl && !teamUrl.startsWith("/src/") ? teamUrl : null) ||
+      (franchiseUrl &&
+      !franchiseUrl.includes("placeholder") &&
+      !franchiseUrl.includes("divyanshu_placeholder") &&
+      !franchiseUrl.startsWith("/src/")
+        ? franchiseUrl
+        : null) ||
+      (videoThumb && !videoThumb.startsWith("/src/") ? videoThumb : null) ||
+      t.fallback;
+    return rawUrl && rawUrl.startsWith("data:") ? rawUrl : getOptimizedImageUrl(rawUrl, 380, 80);
   };
 
   const current = testimonials[activeIdx] || testimonials[0];

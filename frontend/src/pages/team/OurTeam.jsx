@@ -38,11 +38,11 @@ const mentors = [
   {
     id: 1,
     name: "Suumit Sharrma",
-    role: "Chief Operating Officer",
+    role: "Chair Person",
     category: "EXECUTIVE LEAD",
     image: suumitSharmaImg,
     description:
-      "Suumit Sharrma is the Chief Operating Officer at Thirdeye Computer Classes, where he oversees daily operations, drives strategic growth initiatives, and ensures the smooth functioning of all departments. With a deep understanding of the education and training industry, he brings forward-thinking execution to every student touchpoint.",
+      "Suumit Sharrma is the Chair Person at Thirdeye Computer Classes, where he oversees institutional vision, drives strategic growth initiatives, and ensures the smooth functioning of all departments. With a deep understanding of the education and training industry, he brings forward-thinking execution to every student touchpoint.",
   },
   {
     id: 2,
@@ -65,20 +65,20 @@ const mentors = [
   {
     id: 4,
     name: "Neelam Sharma",
-    role: "RECRUITMENT HEAD",
-    category: "RECRUITMENT LEAD",
+    role: "Chief Executive Director",
+    category: "EXECUTIVE LEAD",
     image: neelamSharmaImg,
     description:
-      "She is a highly accomplished and dedicated professional serving as the Recruitment Head at Thirdeye Computer Classes. With a strong background in student guidance, corporate hiring coordination, and enrollment management, Neelam plays a pivotal role in shaping the career pathways of countless students.",
+      "Neelam Sharma is a key member of the organization's executive leadership, contributing to its strategic vision, corporate governance and overall business growth. She plays an integral role in shaping organizational strategy, guiding critical business decisions, strengthening management frameworks and driving institutional development. Her leadership focuses on building a strong organizational foundation, fostering excellence and advancing the company's long-term vision through strategic direction and effective management.",
   },
   {
     id: 5,
     name: "Kushwang Sharma",
-    role: "Social Media Manager",
-    category: "OPERATIONS",
+    role: "Chief Marketing Officer (CMO)",
+    category: "EXECUTIVE LEAD",
     image: khushwangSharmaImg,
     description:
-      "Social Media Manager & Operations Head, Thirdeye Computer Classes. Kushwang Sharma leads social media and operations, combining digital marketing expertise with strong organizational skills. His work has enhanced the institute’s brand presence and streamlined daily operations.",
+      "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
   },
   {
     id: 6,

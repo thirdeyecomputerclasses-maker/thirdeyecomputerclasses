@@ -75,38 +75,38 @@ export default function LeadershipTeam({ onOpenInquiry }) {
     {
       id: "suumit-sharma",
       name: "Suumit Sharrma",
-      role: "CHIEF OPERATING OFFICER",
+      role: "CHAIR PERSON",
       category: "board",
       tier: "Directorate",
-      tag: "Operations Command",
-      focus: "Pan-India Operations & SOPs",
+      tag: "Executive Vision",
+      focus: "Institutional Vision & Strategy",
       image: suumitSharmaImg,
-      desc: "Oversees daily operational execution, standardized quality delivery, and seamless cross-branch coordination across our entire network.",
-      impact: "Enforces 360° standard operating procedures & center compliance"
+      desc: "Leads institutional strategy, standardized quality delivery, and visionary expansion across our entire training network.",
+      impact: "Enforces 360° standard operating excellence & strategic growth"
     },
     {
       id: "neelam-sharma",
       name: "Neelam Sharma",
-      role: "RECRUITMENT HEAD",
+      role: "CHIEF EXECUTIVE DIRECTOR",
       category: "growth",
       tier: "Executive Head",
-      tag: "Master Trainer",
-      focus: "Counseling & Conversion",
+      tag: "Executive Strategy",
+      focus: "Strategy & Governance",
       image: neelamSharmaImg,
-      desc: "Heads centralized admission strategy, student guidance protocols, and master counselor training across all branches.",
-      impact: "Trains your front-desk counseling team for 40%+ conversion rates"
+      desc: "Key executive leader contributing to strategic vision, corporate governance, management frameworks, and institutional growth.",
+      impact: "Strengthens organizational excellence & strategic direction"
     },
     {
       id: "khushwang-sharma",
-      name: "Khushwang Sharma",
-      role: "SOCIAL MEDIA & OPERATIONS HEAD",
+      name: "Kushwang Sharma",
+      role: "CHIEF MARKETING OFFICER (CMO)",
       category: "growth",
       tier: "Executive Head",
-      tag: "Digital Lead Gen",
-      focus: "Omnichannel Brand Reach",
+      tag: "Brand & Growth Lead",
+      focus: "Marketing & Brand Positioning",
       image: khushwangSharmaImg,
-      desc: "Drives centralized digital branding, hyper-targeted student acquisition campaigns, and localized promotional collateral for partners.",
-      impact: "Supplies verified student inquiries & readymade ad creatives"
+      desc: "Leads overall marketing strategy, brand development, digital transformation initiatives, and student acquisition across markets.",
+      impact: "Expands brand visibility & integrated marketing growth"
     },
     {
       id: "shubham-saini",

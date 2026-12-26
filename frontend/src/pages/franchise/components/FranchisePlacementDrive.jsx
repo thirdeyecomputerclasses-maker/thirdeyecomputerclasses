@@ -28,7 +28,7 @@ import student2 from "../../../assets/students/student_2.jpg";
 import student3 from "../../../assets/students/student_3.jpg";
 import student4 from "../../../assets/students/student_4.jpg";
 
-export default function FranchisePlacementDrive({ onOpenInquiry }) {
+export default function FranchisePlacementDrive({ onOpenInquiry, variant = "franchise" }) {
   // Dynamic media state from ImageKit CDN
   const [dynamicMedia, setDynamicMedia] = useState({});
 
@@ -293,19 +293,33 @@ export default function FranchisePlacementDrive({ onOpenInquiry }) {
               </p>
             </div>
 
-            {/* Franchise Advantage Explainer Card */}
+            {/* Advantage Explainer Card */}
             <div className="placement-advantage-box">
               <div className="advantage-header">
                 <Sparkles size={16} className="text-[#f6d96b]" />
                 <span className="advantage-title">
-                  WHY THIS DRIVES MASSIVE ADMISSIONS FOR YOUR CENTER
+                  {variant === "placements"
+                    ? "WHY THIRDEYE PLACEMENTS ACCELERATE YOUR CAREER"
+                    : "WHY THIS DRIVES MASSIVE ADMISSIONS FOR YOUR CENTER"}
                 </span>
               </div>
               <p className="advantage-p">
-                Students and parents choose Thirdeye over local unorganized coaching centers
-                because our <strong>centralized placement infrastructure</strong> guarantees that
-                every graduate gets multiple interview chances until placed. Your center simply
-                delivers the training — our central cell brings the corporate employers!
+                {variant === "placements" ? (
+                  <>
+                    Students choose Thirdeye over generic coaching institutes because our{" "}
+                    <strong>centralized placement infrastructure</strong> guarantees that every
+                    graduate receives <strong>3+ guaranteed interview attempts</strong> with
+                    personalized mock interview coaching and direct corporate employer access until
+                    placed.
+                  </>
+                ) : (
+                  <>
+                    Students and parents choose Thirdeye over local unorganized coaching centers
+                    because our <strong>centralized placement infrastructure</strong> guarantees that
+                    every graduate gets multiple interview chances until placed. Your center simply
+                    delivers the training — our central cell brings the corporate employers!
+                  </>
+                )}
               </p>
 
               {onOpenInquiry && (
@@ -314,7 +328,11 @@ export default function FranchisePlacementDrive({ onOpenInquiry }) {
                   className="placement-inquire-btn"
                   onClick={onOpenInquiry}
                 >
-                  <span>Partner With Our Placement Network</span>
+                  <span>
+                    {variant === "placements"
+                      ? "Book Free Career & Placement Counseling"
+                      : "Partner With Our Placement Network"}
+                  </span>
                   <ArrowRight size={16} />
                 </button>
               )}

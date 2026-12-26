@@ -4,7 +4,7 @@
 
 .branch-videos-section {
   width: 100%;
-  padding: 70px 24px 90px;
+  padding: 40px 24px 85px;
   position: relative;
   box-sizing: border-box;
   font-family: "Rajdhani", sans-serif;
@@ -13,7 +13,7 @@
 
 @media (max-width: 768px) {
   .branch-videos-section {
-    padding: 45px 16px 65px;
+    padding: 30px 16px 60px;
   }
 }
 

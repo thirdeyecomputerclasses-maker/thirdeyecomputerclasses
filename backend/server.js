@@ -12,6 +12,7 @@ const assessmentRoutes = require("./routes/assessmentRoutes");
 const path = require("path");
 const mediaRoutes = require("./routes/mediaRoutes");
 const mentorRoutes = require("./routes/mentorRoutes");
+const careerRoutes = require("./routes/careerRoutes");
 
 dotenv.config();
 
@@ -69,6 +70,7 @@ app.use("/api", assessmentRoutes);
 app.use("/api/submissions", submissionRoutes);
 app.use("/api", mediaRoutes);
 app.use("/api", mentorRoutes);
+app.use("/api", careerRoutes);
 
 app.get("/api/health", (req, res) => {
   res.json({

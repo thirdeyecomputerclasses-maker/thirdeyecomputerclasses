@@ -5,7 +5,7 @@ const SubmissionSchema = new mongoose.Schema(
     formType: {
       type: String,
       required: [true, "Form type is required"],
-      enum: ["contact", "franchise", "job_application", "course_inquiry", "other"],
+      enum: ["contact", "franchise", "job_application", "career_application", "course_inquiry", "other"],
       default: "contact",
       index: true,
     },

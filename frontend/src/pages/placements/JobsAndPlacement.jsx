@@ -22,6 +22,9 @@ import DriftWall from "../../components/DriftWall";
 import { JOB_OPENINGS } from "./jobsData";
 import { getJobs } from "../../services/jobApi";
 import { fetchMedia } from "../../services/mediaApi";
+import { useEnquiry } from "../../context/EnquiryContext";
+import FranchisePlacementDrive from "../franchise/components/FranchisePlacementDrive";
+import AwardsRecognition from "../franchise/components/AwardsRecognition";
 
 // Real Student Placement Photos
 import student1 from "../../assets/students/student_1.jpg";
@@ -173,6 +176,7 @@ const DEFAULT_CELEBRATIONS = [
 ];
 
 export default function JobsAndPlacement() {
+  const { openEnquiry } = useEnquiry();
   const [driftItems, setDriftItems] = useState(DRIFT_ITEMS);
   const [celebrationItems, setCelebrationItems] = useState(DEFAULT_CELEBRATIONS);
 
@@ -676,7 +680,25 @@ export default function JobsAndPlacement() {
         </section>
 
         {/* ============================================================ */}
-        {/* 4. COOL FINALE HERO: "JOIN THIRDEYE TODAY"                   */}
+        {/* 4. PLACEMENT DRIVE & 3 GUARANTEED INTERVIEW ATTEMPTS         */}
+        {/* ============================================================ */}
+        <FranchisePlacementDrive
+          variant="placements"
+          onOpenInquiry={() =>
+            openEnquiry({
+              course: "Career Counseling & Placement Batch",
+              sourcePage: "Jobs & Placements - Placement Drive",
+            })
+          }
+        />
+
+        {/* ============================================================ */}
+        {/* 5. AWARDS & INDUSTRY RECOGNITION                             */}
+        {/* ============================================================ */}
+        <AwardsRecognition />
+
+        {/* ============================================================ */}
+        {/* 6. COOL FINALE HERO: "JOIN THIRDEYE TODAY"                   */}
         {/* ============================================================ */}
         <section className="join-thirdeye-cool-section">
           {/* Ambient Lighting & Hologram Orb */}

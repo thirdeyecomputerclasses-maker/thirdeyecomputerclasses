@@ -15,11 +15,11 @@ const INITIAL_SEED_MENTORS = [
   },
   {
     id: "seed_2",
-    name: "Preeti Sharma",
-    designation: "Chief Managing Director",
+    name: "Suumit Sharrma",
+    designation: "Chair Person",
     category: "leadership",
-    image: "https://ik.imagekit.io/thirdeye/leadership/preeti_sharma.png",
-    description: "Chief Managing Director leading corporate strategy, HR consulting, and academic growth.",
+    image: "https://ik.imagekit.io/thirdeye/leadership/suumit_sharma.png",
+    description: "Chair Person driving strategic vision, institutional leadership, and student placement success.",
     order: 2,
     isActive: true,
   },
@@ -35,57 +35,71 @@ const INITIAL_SEED_MENTORS = [
   },
   {
     id: "seed_4",
-    name: "Suumit Sharrma",
-    designation: "Chief Operating Officer",
+    name: "Preeti Sharma",
+    designation: "Chief Managing Director",
     category: "leadership",
-    image: "https://ik.imagekit.io/thirdeye/leadership/suumit_sharma.png",
-    description: "Chief Operating Officer driving day-to-day operations and student placement success.",
+    image: "https://ik.imagekit.io/thirdeye/leadership/preeti_sharma.png",
+    description: "Chief Managing Director leading corporate strategy, HR consulting, and academic growth.",
     order: 4,
     isActive: true,
   },
   {
     id: "seed_5",
     name: "Neelam Sharma",
-    designation: "Recruitment Head",
+    designation: "Chief Executive Director",
     category: "leadership",
     image: "https://ik.imagekit.io/thirdeye/leadership/neelam_sharma.png",
-    description: "Recruitment Head managing corporate campus drives and corporate partnerships.",
+    description:
+      "Neelam Sharma is a key member of the organization's executive leadership, contributing to its strategic vision, corporate governance and overall business growth. She plays an integral role in shaping organizational strategy, guiding critical business decisions, strengthening management frameworks and driving institutional development. Her leadership focuses on building a strong organizational foundation, fostering excellence and advancing the company's long-term vision through strategic direction and effective management.",
     order: 5,
     isActive: true,
   },
   {
     id: "seed_6",
-    name: "Rahul Verma",
-    designation: "Designing Executive",
-    category: "faculty",
-    image: "https://ik.imagekit.io/thirdeye/students/student_9.jpg",
-    description: "Senior Designing Executive guiding students through UI/UX and Graphic Design projects.",
+    name: "Kushwang Sharma",
+    designation: "Chief Marketing Officer (CMO)",
+    category: "leadership",
+    image: "https://ik.imagekit.io/thirdeye/leadership/khushwang_sharma.png",
+    description:
+      "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
     order: 6,
     isActive: true,
   },
   {
     id: "seed_7",
-    name: "Pramendra Sankhla",
-    designation: "Civil & Mechanical Trainer",
+    name: "Rahul Verma",
+    designation: "Designing Executive",
     category: "faculty",
-    image: "https://ik.imagekit.io/thirdeye/students/student_7.jpg",
-    description: "Expert Trainer specializing in AutoCAD, Revit Architecture, and STAAD Pro.",
+    image: "https://ik.imagekit.io/thirdeye/students/student_9.jpg",
+    description: "Senior Designing Executive guiding students through UI/UX and Graphic Design projects.",
     order: 7,
     isActive: true,
   },
   {
     id: "seed_8",
+    name: "Pramendra Sankhla",
+    designation: "Civil & Mechanical Trainer",
+    category: "faculty",
+    image: "https://ik.imagekit.io/thirdeye/students/student_7.jpg",
+    description: "Expert Trainer specializing in AutoCAD, Revit Architecture, and STAAD Pro.",
+    order: 8,
+    isActive: true,
+  },
+  {
+    id: "seed_9",
     name: "Kushwang Sharma",
-    designation: "Social Media & Operations",
+    designation: "Chief Marketing Officer (CMO)",
     category: "faculty",
     image: "https://ik.imagekit.io/thirdeye/leadership/khushwang_sharma.png",
-    description: "Social Media Manager & Operations Lead overseeing student digital engagement.",
-    order: 8,
+    description:
+      "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
+    order: 9,
     isActive: true,
   },
 ];
 
 let hasCleanedRemovedMentors = false;
+let hasSyncedLeadershipUpdates = false;
 
 let inMemoryMentors = INITIAL_SEED_MENTORS.map((m) => ({
   ...m,
@@ -111,10 +125,95 @@ class MentorStore {
             return rest;
           });
           await Mentor.insertMany(docs);
+          hasSyncedLeadershipUpdates = true;
           console.log("Seeded initial mentors into MongoDB Atlas.");
+        } else if (!hasSyncedLeadershipUpdates) {
+          hasSyncedLeadershipUpdates = true;
+          // Ensure Suumit Sharrma is Chair Person at position 2 & swapped with Preeti Sharma (position 4)
+          await Mentor.updateMany(
+            { name: { $regex: /suumit|sumit/i } },
+            {
+              $set: {
+                designation: "Chair Person",
+                order: 2,
+                description:
+                  "Chair Person driving strategic vision, institutional leadership, and student placement success.",
+              },
+            }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /^puneet sharma$/i } },
+            { $set: { order: 3 } }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /^preeti sharma$/i } },
+            { $set: { order: 4 } }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /^neelam sharma$/i } },
+            {
+              $set: {
+                designation: "Chief Executive Director",
+                order: 5,
+                description:
+                  "Neelam Sharma is a key member of the organization's executive leadership, contributing to its strategic vision, corporate governance and overall business growth. She plays an integral role in shaping organizational strategy, guiding critical business decisions, strengthening management frameworks and driving institutional development. Her leadership focuses on building a strong organizational foundation, fostering excellence and advancing the company's long-term vision through strategic direction and effective management.",
+              },
+            }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /^rahul verma$/i } },
+            { $set: { order: 7 } }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /^pramendra sankhla$/i } },
+            { $set: { order: 8 } }
+          );
+          await Mentor.updateMany(
+            { name: { $regex: /kushwang|khushwang/i }, category: "faculty" },
+            {
+              $set: {
+                name: "Kushwang Sharma",
+                designation: "Chief Marketing Officer (CMO)",
+                description:
+                  "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
+                order: 9,
+              },
+            }
+          );
+
+          const existingCMO = await Mentor.findOne({
+            name: { $regex: /kushwang|khushwang/i },
+            category: "leadership",
+          });
+          if (!existingCMO) {
+            await Mentor.create({
+              name: "Kushwang Sharma",
+              designation: "Chief Marketing Officer (CMO)",
+              category: "leadership",
+              image: "https://ik.imagekit.io/thirdeye/leadership/khushwang_sharma.png",
+              description:
+                "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
+              order: 6,
+              isActive: true,
+            });
+          } else {
+            await Mentor.updateOne(
+              { _id: existingCMO._id },
+              {
+                $set: {
+                  name: "Kushwang Sharma",
+                  designation: "Chief Marketing Officer (CMO)",
+                  description:
+                    "Kushwang Sharma leads the organization's overall marketing strategy, brand development and market positioning. He oversees integrated marketing operations, strategic brand communication, digital transformation initiatives and customer acquisition strategies. His role focuses on strengthening the company's market presence, driving business growth, expanding brand visibility and ensuring effective execution of marketing objectives aligned with the organization's long-term vision.",
+                  order: 6,
+                  isActive: true,
+                },
+              }
+            );
+          }
         }
       } catch (err) {
-        console.warn("Failed to seed initial mentors into MongoDB:", err.message);
+        console.warn("Failed to seed/sync mentors in MongoDB:", err.message);
       }
     }
   }

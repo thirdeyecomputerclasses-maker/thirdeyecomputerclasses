@@ -16,7 +16,7 @@ import student7Img from "../../../assets/students/student_7.jpg";
 
 // Comprehensive Mentors & Faculty registry synced with Team page media slots
 const INITIAL_MEMBERS = [
-  // ── 1. Executive Leadership ──
+  // ── 1. Executive Leadership (Exact 6-Card Display Order) ──
   {
     id: "ml-chaudhary",
     slotKey: "team_member_6",
@@ -28,14 +28,14 @@ const INITIAL_MEMBERS = [
     defaultImage: mlChaudharyImg,
   },
   {
-    id: "preeti-sharma",
-    slotKey: "team_member_2",
-    carouselSlotKey: "carousel_mentor_2",
-    nameMatch: "preeti",
-    name: "Preeti Sharma",
-    designation: "Chief Managing Director",
+    id: "suumit-sharma",
+    slotKey: "team_member_1",
+    carouselSlotKey: "carousel_mentor_1",
+    nameMatch: "suumit",
+    name: "Suumit Sharrma",
+    designation: "Chair Person",
     category: "leadership",
-    defaultImage: preetiSharmaWebp,
+    defaultImage: suumitSharmaWebp,
   },
   {
     id: "puneet-sharma",
@@ -48,14 +48,14 @@ const INITIAL_MEMBERS = [
     defaultImage: puneetSharmaImg,
   },
   {
-    id: "suumit-sharma",
-    slotKey: "team_member_1",
-    carouselSlotKey: "carousel_mentor_1",
-    nameMatch: "suumit",
-    name: "Suumit Sharrma",
-    designation: "Chief Operating Officer",
+    id: "preeti-sharma",
+    slotKey: "team_member_2",
+    carouselSlotKey: "carousel_mentor_2",
+    nameMatch: "preeti",
+    name: "Preeti Sharma",
+    designation: "Chief Managing Director",
     category: "leadership",
-    defaultImage: suumitSharmaWebp,
+    defaultImage: preetiSharmaWebp,
   },
   {
     id: "neelam-sharma",
@@ -63,9 +63,19 @@ const INITIAL_MEMBERS = [
     carouselSlotKey: "carousel_mentor_4",
     nameMatch: "neelam",
     name: "Neelam Sharma",
-    designation: "Recruitment Head",
+    designation: "Chief Executive Director",
     category: "leadership",
     defaultImage: neelamSharmaWebp,
+  },
+  {
+    id: "kushwang-sharma-cmo",
+    slotKey: "team_member_5",
+    carouselSlotKey: "carousel_mentor_5",
+    nameMatch: "kushwang",
+    name: "Kushwang Sharma",
+    designation: "Chief Marketing Officer (CMO)",
+    category: "leadership",
+    defaultImage: khushwangSharmaImg,
   },
 
   // ── 2. Expert Faculty & Mentors ──
@@ -95,7 +105,7 @@ const INITIAL_MEMBERS = [
     carouselSlotKey: "carousel_mentor_5",
     nameMatch: "kushwang",
     name: "Kushwang Sharma",
-    designation: "Social Media & Operations",
+    designation: "Chief Marketing Officer (CMO)",
     category: "faculty",
     defaultImage: khushwangSharmaImg,
   },
@@ -104,6 +114,7 @@ const INITIAL_MEMBERS = [
 export default function MentorsCarouselSection() {
   const [activeCategory, setActiveCategory] = useState("leadership");
   const [slotMap, setSlotMap] = useState({});
+  const [customSlotMap, setCustomSlotMap] = useState({});
   const [dbMentors, setDbMentors] = useState([]);
 
   // Fetch dynamic mentors created via Admin Panel
@@ -125,6 +136,7 @@ export default function MentorsCarouselSection() {
       .then((data) => {
         if (!data || !Array.isArray(data)) return;
         const newMap = {};
+        const newCustomMap = {};
         data.forEach((slot) => {
           if (!slot.url) return;
           // Guard against local /uploads/ orphaned URLs when viewed on production
@@ -138,22 +150,46 @@ export default function MentorsCarouselSection() {
           const resolved = resolveMediaUrl(slot.url);
           if (slot.slotKey) {
             newMap[slot.slotKey] = resolved;
+            if (!slot.isDefault) newCustomMap[slot.slotKey] = resolved;
           }
           if (slot.title) {
             const lower = slot.title.toLowerCase();
             if (lower.includes("chaudhary") || lower.includes("chaudhry") || lower.includes("m.l.")) {
               newMap["chaudhary"] = resolved;
+              if (!slot.isDefault) newCustomMap["chaudhary"] = resolved;
             }
-            if (lower.includes("preeti")) newMap["preeti"] = resolved;
-            if (lower.includes("puneet")) newMap["puneet"] = resolved;
-            if (lower.includes("suumit") || lower.includes("sumit")) newMap["suumit"] = resolved;
-            if (lower.includes("neelam")) newMap["neelam"] = resolved;
-            if (lower.includes("rahul")) newMap["rahul"] = resolved;
-            if (lower.includes("pramendra")) newMap["pramendra"] = resolved;
-            if (lower.includes("kushwang") || lower.includes("khushwang")) newMap["kushwang"] = resolved;
+            if (lower.includes("preeti")) {
+              newMap["preeti"] = resolved;
+              if (!slot.isDefault) newCustomMap["preeti"] = resolved;
+            }
+            if (lower.includes("puneet")) {
+              newMap["puneet"] = resolved;
+              if (!slot.isDefault) newCustomMap["puneet"] = resolved;
+            }
+            if (lower.includes("suumit") || lower.includes("sumit")) {
+              newMap["suumit"] = resolved;
+              if (!slot.isDefault) newCustomMap["suumit"] = resolved;
+            }
+            if (lower.includes("neelam")) {
+              newMap["neelam"] = resolved;
+              if (!slot.isDefault) newCustomMap["neelam"] = resolved;
+            }
+            if (lower.includes("rahul")) {
+              newMap["rahul"] = resolved;
+              if (!slot.isDefault) newCustomMap["rahul"] = resolved;
+            }
+            if (lower.includes("pramendra")) {
+              newMap["pramendra"] = resolved;
+              if (!slot.isDefault) newCustomMap["pramendra"] = resolved;
+            }
+            if (lower.includes("kushwang") || lower.includes("khushwang")) {
+              newMap["kushwang"] = resolved;
+              if (!slot.isDefault) newCustomMap["kushwang"] = resolved;
+            }
           }
         });
         setSlotMap(newMap);
+        setCustomSlotMap(newCustomMap);
       })
       .catch((err) => {
         console.warn("Failed to fetch live team media for home page:", err);
@@ -186,18 +222,29 @@ export default function MentorsCarouselSection() {
   const resolvedMembers = useMemo(() => {
     if (dbMentors.length > 0) {
       return dbMentors.map((member) => {
-        const match = INITIAL_MEMBERS.find(
-          (init) =>
-            init.id === member.id ||
-            init.name.toLowerCase() === member.name?.toLowerCase() ||
-            (init.nameMatch && member.name?.toLowerCase().includes(init.nameMatch))
-        );
+        const match =
+          INITIAL_MEMBERS.find(
+            (init) =>
+              init.category === (member.category || "faculty") &&
+              (init.id === member.id ||
+                init.name.toLowerCase() === member.name?.toLowerCase() ||
+                (init.nameMatch && member.name?.toLowerCase().includes(init.nameMatch)))
+          ) ||
+          INITIAL_MEMBERS.find(
+            (init) =>
+              init.id === member.id ||
+              init.name.toLowerCase() === member.name?.toLowerCase() ||
+              (init.nameMatch && member.name?.toLowerCase().includes(init.nameMatch))
+          );
 
         const liveUrl =
+          (match && customSlotMap[match.slotKey]) ||
+          (match && customSlotMap[match.carouselSlotKey]) ||
+          (match?.nameMatch && customSlotMap[match.nameMatch]) ||
+          member.image ||
           (match && slotMap[match.slotKey]) ||
           (match && slotMap[match.carouselSlotKey]) ||
           (match?.nameMatch && slotMap[match.nameMatch]) ||
-          member.image ||
           match?.defaultImage;
 
         return {
@@ -223,7 +270,7 @@ export default function MentorsCarouselSection() {
         image: liveUrl,
       };
     });
-  }, [dbMentors, slotMap]);
+  }, [dbMentors, slotMap, customSlotMap]);
 
   // Dynamic counts for tab pills
   const leadershipCount = useMemo(

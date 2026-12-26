@@ -43,6 +43,11 @@ export default function CertificationGrid({ onZoom }) {
 
           if (!matchedSlot) return cert;
 
+          const useCustomUrl =
+            matchedSlot.url &&
+            !matchedSlot.isDefault &&
+            !matchedSlot.url.startsWith("/src/");
+
           return {
             ...cert,
             title: matchedSlot.title || cert.title,
@@ -52,7 +57,7 @@ export default function CertificationGrid({ onZoom }) {
             description: matchedSlot.description || cert.description,
             skills: matchedSlot.skills || cert.skills,
             impact: matchedSlot.impact || cert.impact,
-            image: matchedSlot.url ? resolveMediaUrl(matchedSlot.url) : cert.image,
+            image: useCustomUrl ? resolveMediaUrl(matchedSlot.url) : cert.image,
           };
         });
 

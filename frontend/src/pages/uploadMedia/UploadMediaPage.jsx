@@ -59,14 +59,14 @@ const SUPPORTED_PAGES = [
     label: "Franchise",
     path: "/franchise",
     icon: "🏢",
-    desc: "Branches (10), Awards (7), Placement Drives (3), Partner Testimonials (4) & Branch Owner Video Testimonials",
+    desc: "Branches (11), Partner Testimonials (6) & Branch Owner Video Testimonials (6 incl. Divyanshu Agarwal)",
   },
   {
     id: "placements",
     label: "Jobs and Placement",
     path: "/jobs-placement",
     icon: "💼",
-    desc: "Wall of Fame (12 photos) & Celebrations (6 photos) — Photos only",
+    desc: "Wall of Fame (12), Placement Drives (3), Awards & Recognition (7) & Celebrations (6) — Photos only",
   },
   {
     id: "memories",
@@ -87,7 +87,7 @@ const SUPPORTED_PAGES = [
     label: "Our Team",
     path: "/our-team-new",
     icon: "👥",
-    desc: "The Founders (6), Franchise Owners (4), The Department Ones (13) & Faculties (2) — 25 Slots",
+    desc: "The Founders (6), Franchise Owners (4), Department Team (13), Faculties (2) & Mentors Carousel (25)",
   },
   {
     id: "certificates",
@@ -919,13 +919,15 @@ const PAIRED_FRANCHISE_SLOTS = {
       case "testimonials":
         return "Video Reviews (6)";
       case "carousel":
-        return "Mentors Carousel (27)";
+        return "Mentors Carousel (25)";
       case "founders":
-        return "The Founders (7)";
+        return "The Founders (6)";
       case "franchise_owners":
-        return "Franchise Owners (5) — Auto-Synced";
+        return "Franchise Owners (4) — Auto-Synced";
       case "partner_testimonials":
         return "Franchise Owners / Partners (6) — Auto-Synced";
+      case "awards":
+        return "Awards & Recognition (7)";
       case "placement_drive":
         return "Placement Drive Photos (3)";
       case "departments":

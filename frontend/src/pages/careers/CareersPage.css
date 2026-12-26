@@ -1,0 +1,135 @@
+/* ==========================================================================
+   ThirdEye Careers Page Extensions (builds on JobsAndPlacement.css theme)
+   ========================================================================== */
+
+.careers-why-section {
+  margin-top: 72px;
+  padding: 52px 38px;
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(20, 16, 10, 0.96), rgba(10, 8, 5, 0.98));
+  border: 1px solid rgba(255, 211, 0, 0.16);
+  position: relative;
+  overflow: hidden;
+}
+
+.careers-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.careers-perk-card {
+  padding: 26px 24px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.careers-perk-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(249, 226, 9, 0.36);
+}
+
+.careers-perk-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgba(249, 226, 9, 0.12);
+  border: 1px solid rgba(249, 226, 9, 0.3);
+  color: #f9e209;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.careers-perk-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #f4f4f5;
+  margin: 0 0 8px;
+}
+
+.careers-perk-desc {
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: #a1a1aa;
+  margin: 0;
+}
+
+.careers-cta-banner {
+  margin-top: 56px;
+  padding: 40px 36px;
+  border-radius: 22px;
+  background: linear-gradient(125deg, rgba(249, 226, 9, 0.12), rgba(20, 16, 10, 0.95) 60%);
+  border: 1px solid rgba(249, 226, 9, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.careers-cta-copy h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0 0 8px;
+}
+
+.careers-cta-copy p {
+  font-size: 0.96rem;
+  color: #d4d4d8;
+  margin: 0;
+  max-width: 620px;
+}
+
+.careers-cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.careers-primary-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #f9e209, #eab308);
+  color: #090a0f;
+  font-weight: 700;
+  font-size: 0.95rem;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.careers-primary-cta-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(249, 226, 9, 0.25);
+}
+
+@media (max-width: 960px) {
+  .careers-why-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .careers-why-section {
+    padding: 32px 20px;
+  }
+
+  .careers-why-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .careers-cta-banner {
+    padding: 28px 22px;
+  }
+}
