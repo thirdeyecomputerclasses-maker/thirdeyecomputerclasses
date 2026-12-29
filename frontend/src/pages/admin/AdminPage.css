@@ -652,28 +652,32 @@
    ========================================================================== */
 .admin-section-tabs {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin-bottom: 28px;
   background: #0d1017;
-  padding: 6px;
+  padding: 8px;
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
+  box-sizing: border-box;
 }
 
 .admin-section-tab-btn {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 20px;
+  gap: 8px;
+  padding: 9px 15px;
   border-radius: 12px;
   background: transparent;
   border: 1px solid transparent;
   color: #9ca3af;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 750;
+  white-space: nowrap;
+  flex: 0 1 auto;
   cursor: pointer;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 }

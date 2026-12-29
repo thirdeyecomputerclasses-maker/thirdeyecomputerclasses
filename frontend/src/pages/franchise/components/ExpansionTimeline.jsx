@@ -200,7 +200,7 @@ export default function ExpansionTimeline() {
         </div>
 
         <p className="timeline-banner-sub">
-          From our very first campus in Sanganer in March 2023 to 15+ running centers across Jaipur including our newest 2026 Malviya Nagar &amp; Brahmpuri branches,
+          From our very first campus in Sanganer in March 2023 to 11+ running centers across Jaipur including our newest 2026 Malviya Nagar &amp; Brahmpuri branches,
           ThirdEye continues its rapid ascension toward 50+ centers across Rajasthan.
         </p>
 
@@ -215,7 +215,7 @@ export default function ExpansionTimeline() {
         <div className="chart-outer-wrapper">
           {/* Mobile swipe hint */}
           <div className="chart-mobile-swipe-hint">
-            <span>Scroll sideways to view all 15+ branches &amp; 2026 timeline &rarr;</span>
+            <span>Scroll sideways to view all 11+ branches &amp; 2026 timeline &rarr;</span>
           </div>
 
           <div className="chart-viewport">

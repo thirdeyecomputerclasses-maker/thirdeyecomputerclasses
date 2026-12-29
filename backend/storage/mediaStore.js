@@ -165,24 +165,8 @@ const INITIAL_SECTION_SLOTS = [
   },
 
     // ------------------------------------------
-  // Franchise — Branch Owners Video Testimonials (6 Initial Slots)
+  // Franchise — Branch Owners Video Testimonials (5 Initial Slots)
   // ------------------------------------------
-  {
-    slotKey: "franchise_branch_video_1",
-    page: "franchise",
-    section: "branch_testimonials",
-    type: "video",
-    title: "Maya Sharma — Jagatpura Branch Director Video Testimonial",
-    ownerName: "Maya Sharma",
-    branchName: "Jagatpura Branch",
-    badge: "250+ Students Enrolled",
-    rating: 5,
-    description: "I, Maya Sharma, the franchise owner of Thirdeye Computer Classes – Jagatpura Branch, am proud to share that our center is running highly successfully with quality education, modern facilities, and top placement support.",
-    url: "/assets/webreel.mp4",
-    defaultUrl: "/assets/webreel.mp4",
-    thumbnailUrl: "/src/assets/franchise/partner_maya_sharma.png",
-    isDefault: true,
-  },
   {
     slotKey: "franchise_branch_video_2",
     page: "franchise",
@@ -395,18 +379,6 @@ const INITIAL_SECTION_SLOTS = [
   // ------------------------------------------
   // Franchise — Partner Testimonials (5 Slots)
   // ------------------------------------------
-  {
-    slotKey: "franchise_partner_maya",
-    page: "franchise",
-    section: "partner_testimonials",
-    type: "image",
-    title: "Maya Sharma — Jagatpura Branch Director",
-    description: "Real photo of Maya Sharma, franchise center owner of Jagatpura Branch.",
-    url: "/src/assets/franchise/partner_maya_sharma.png",
-    defaultUrl: "/src/assets/franchise/partner_maya_sharma.png",
-    thumbnailUrl: "/src/assets/franchise/partner_maya_sharma.png",
-    isDefault: true,
-  },
   {
     slotKey: "franchise_partner_kapil",
     page: "franchise",

@@ -137,6 +137,15 @@ export default function SmartEnquiryModal({ isOpen, onClose, contextData }) {
     const sourcePage = contextData?.sourcePage || (typeof document !== "undefined" ? document.title : "Website");
     const sourceUrl = typeof window !== "undefined" ? window.location.href : "";
 
+    const selectedBranchObj = BRANCHES_DATA.find(
+      (b) => (b.shortName || b.name) === preferredBranch
+    );
+    const exactBranchOption = selectedBranchObj
+      ? `${selectedBranchObj.shortName || selectedBranchObj.name} (${selectedBranchObj.landmark || selectedBranchObj.zone})`
+      : preferredBranch === "Online Live Classes"
+      ? "Online Live Classes (Interactive Batch)"
+      : preferredBranch || "Sanganer Campus (Above HDFC Bank, near Sanganer Stadium)";
+
     setIsSubmitting(true);
 
     try {
@@ -145,7 +154,7 @@ export default function SmartEnquiryModal({ isOpen, onClose, contextData }) {
         name: trimmedName,
         phone: cleanPhone,
         course: chosenCourse,
-        preferredBranch: preferredBranch || "Sanganer Campus",
+        preferredBranch: exactBranchOption,
         learningMode,
         sourcePage,
         sourceUrl,

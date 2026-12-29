@@ -15,7 +15,6 @@ import {
 import { fetchMedia, getOptimizedImageUrl } from "../../../services/mediaApi";
 
 // Real partner portrait photos (Cropped from original slides)
-import defaultMayaImg from "../../../assets/franchise/partner_maya_sharma.png";
 import defaultKapilImg from "../../../assets/franchise/partner_kapil_nitharwal.png";
 import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
@@ -74,15 +73,6 @@ export default function PartnerTestimonials() {
   const testimonials = [
     {
       id: 0,
-      slotKey: "franchise_partner_maya",
-      name: "MAYA SHARMA",
-      branch: "JAGATPURA BRANCH",
-      fallback: defaultMayaImg,
-      role: "Franchise Owner",
-      quote: "I, Maya Sharma, the franchise owner of Thirdeye Computer Classes – Jagatpura Branch, am proud to share that our center is running highly successfully. With quality education, practical training, and modern facilities, we are committed to providing the best computer learning experience to every student."
-    },
-    {
-      id: 1,
       slotKey: "franchise_partner_kapil",
       teamSlotKey: "team_member_8",
       name: "KAPIL NITHARWAL",
@@ -92,7 +82,7 @@ export default function PartnerTestimonials() {
       quote: "I am glad to share that I have taken the franchise of Thirdeye Computer Classes – Vaishali Branch, and our center is running successfully. With quality teaching, practical training, and modern facilities, we are committed to providing the best computer education to our students."
     },
     {
-      id: 2,
+      id: 1,
       slotKey: "franchise_partner_diya",
       teamSlotKey: "team_member_9",
       name: "DIYA SAINI",
@@ -102,7 +92,7 @@ export default function PartnerTestimonials() {
       quote: "I, Diya Saini, the franchise owner of Thirdeye Computer Classes – Sodala Branch, am proud to be part of the Thirdeye network. With continuous curriculum support, advanced practical labs, and high student placement satisfaction, our center has grown rapidly."
     },
     {
-      id: 3,
+      id: 2,
       slotKey: "franchise_partner_raj",
       teamSlotKey: "team_member_10",
       name: "RAJ GURJAR",
@@ -112,7 +102,7 @@ export default function PartnerTestimonials() {
       quote: "I, Raj Gurjar, the franchise owner of Thirdeye Computer Classes – Jhotwara Branch, am pleased to share that our center is running successfully. With expert training, modern facilities, and a strong focus on practical learning, we are committed to offering the best computer education to our students."
     },
     {
-      id: 4,
+      id: 3,
       slotKey: "franchise_partner_vartika",
       teamSlotKey: "team_member_12",
       name: "VARTIKA KUMAWAT",
@@ -122,7 +112,7 @@ export default function PartnerTestimonials() {
       quote: "I, Vartika, the franchise owner of Thirdeye Computer Classes – Mansarovar Branch, am delighted to share that our center is running successfully. With expert faculty, practical learning, and modern facilities, we are committed to providing high-quality computer education to all our students."
     },
     {
-      id: 5,
+      id: 4,
       slotKey: "franchise_partner_divyanshu",
       videoThumbKey: "franchise_branch_video_7_thumb",
       name: "DIVYANSHU AGARWAL",
@@ -220,7 +210,7 @@ export default function PartnerTestimonials() {
           </div>
           <div className="trust-footer-sep" />
           <div className="trust-footer-item">
-            <span className="trust-item-val">15+</span>
+            <span className="trust-item-val">11+</span>
             <span className="trust-item-lbl">Profitable Network Branches</span>
           </div>
           <div className="trust-footer-sep" />

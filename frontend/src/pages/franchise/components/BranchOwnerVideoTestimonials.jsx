@@ -17,7 +17,6 @@ import {
 import { fetchMedia, getVideoInfo, resolveMediaUrl } from "../../../services/mediaApi";
 
 // Default Branch Owner portraits from assets
-import defaultMayaImg from "../../../assets/franchise/partner_maya_sharma.png";
 import defaultKapilImg from "../../../assets/franchise/partner_kapil_nitharwal.png";
 import defaultRajImg from "../../../assets/franchise/partner_raj_gurjar.png";
 import defaultVartikaImg from "../../../assets/franchise/partner_vartika_kumawat.png";
@@ -30,19 +29,6 @@ const DIVYANSHU_PLACEHOLDER_THUMB =
   );
 
 const DEFAULT_BRANCH_VIDEOS = [
-  {
-    id: "branch-vid-1",
-    slotKey: "franchise_branch_video_1",
-    ownerName: "Maya Sharma",
-    branchName: "Jagatpura Branch, Jaipur",
-    role: "Center Director & Franchise Partner",
-    badge: "250+ Students Enrolled",
-    rating: 5,
-    quote:
-      "I, Maya Sharma, franchise owner of Thirdeye Computer Classes – Jagatpura Branch, am proud to share that our center is running with extraordinary momentum. With ThirdEye's job-aligned syllabus, advanced multimedia labs, and central corporate placements, our center has become the premier tech academy in Jagatpura.",
-    videoUrl: "/assets/webreel.mp4",
-    thumbnail: defaultMayaImg,
-  },
   {
     id: "branch-vid-2",
     slotKey: "franchise_branch_video_2",
@@ -123,12 +109,14 @@ export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
       .then((data) => {
         if (!isMounted || !data || data.length === 0) return;
 
-        // Filter for branch testimonials slots or any custom added branch videos
+        // Filter for branch testimonials slots or any custom added branch videos (excluding company-owned Jagatpura / Maya Sharma)
         const branchSlots = data.filter(
           (item) =>
-            item.section === "branch_testimonials" ||
-            item.slotKey?.includes("branch_video") ||
-            item.isCustom === true
+            (item.section === "branch_testimonials" ||
+              item.slotKey?.includes("branch_video") ||
+              item.isCustom === true) &&
+            item.slotKey !== "franchise_branch_video_1" &&
+            !item.ownerName?.toLowerCase().includes("maya sharma")
         );
 
         if (branchSlots.length > 0) {
@@ -259,7 +247,7 @@ export default function BranchOwnerVideoTestimonials({ onOpenInquiry }) {
         <div className="branch-stats-ribbon">
           <div className="branch-stat-chip">
             <Building2 size={15} />
-            <span>15+ Active Running Branches</span>
+            <span>11+ Active Running Branches</span>
           </div>
           <div className="branch-stat-chip">
             <TrendingUp size={15} />

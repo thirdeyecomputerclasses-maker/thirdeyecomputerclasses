@@ -1,5 +1,10 @@
 const submissionStore = require("../storage/submissionStore");
 const { uploadBufferToImageKit } = require("../config/imagekit");
+const {
+  sendLeadToTecc,
+  processPendingTeccLeads,
+  isEnquiryEligibleForTecc,
+} = require("../services/teccPulseService");
 
 exports.createSubmission = async (req, res) => {
   try {
@@ -40,6 +45,13 @@ exports.createSubmission = async (req, res) => {
     data.phone = phone;
 
     const created = await submissionStore.create(data);
+
+    // Non-blocking immediate sync to TECC Pulse CRM (with MongoDB retry tracking on failure)
+    if (isEnquiryEligibleForTecc(created)) {
+      void sendLeadToTecc(created).catch((err) => {
+        console.warn("[TECC Pulse] Initial dispatch error:", err.message);
+      });
+    }
 
     res.status(201).json({
       success: true,
@@ -154,6 +166,39 @@ exports.deleteSubmission = async (req, res) => {
     res.status(500).json({
       success: false,
       message: error.message || "Failed to delete submission.",
+    });
+  }
+};
+
+exports.retryTeccSync = async (req, res) => {
+  try {
+    const { id } = req.params;
+    const result = await sendLeadToTecc(id);
+    const updated = await submissionStore.getById(id);
+    res.status(200).json({
+      success: true,
+      result,
+      data: updated,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message || "Failed to retry TECC Pulse sync.",
+    });
+  }
+};
+
+exports.syncAllPendingTecc = async (req, res) => {
+  try {
+    const summary = await processPendingTeccLeads({ forceAll: true });
+    res.status(200).json({
+      success: true,
+      data: summary,
+    });
+  } catch (error) {
+    res.status(500).json({
+      success: false,
+      message: error.message || "Failed to sync pending TECC Pulse leads.",
     });
   }
 };

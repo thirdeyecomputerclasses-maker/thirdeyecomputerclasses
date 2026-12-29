@@ -100,6 +100,69 @@ const SubmissionSchema = new mongoose.Schema(
       trim: true,
       default: "",
     },
+    utm_source: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    utm_medium: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    utm_campaign: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    gclid: {
+      type: String,
+      trim: true,
+      default: "",
+    },
+    teccSynced: {
+      type: Boolean,
+      default: false,
+      index: true,
+    },
+    teccSyncStatus: {
+      type: String,
+      enum: [
+        "pending",
+        "created",
+        "duplicate",
+        "reopened",
+        "duplicate_external_id",
+        "discarded",
+        "failed",
+        "invalid_data",
+        "auth_error",
+        "skipped",
+      ],
+      default: "pending",
+      index: true,
+    },
+    teccSyncAttempts: {
+      type: Number,
+      default: 0,
+    },
+    teccLastAttemptAt: {
+      type: Date,
+      default: null,
+    },
+    teccNextRetryAt: {
+      type: Date,
+      default: null,
+    },
+    teccSyncedAt: {
+      type: Date,
+      default: null,
+    },
+    teccLastError: {
+      type: String,
+      trim: true,
+      default: "",
+    },
     status: {
       type: String,
       enum: ["new", "in_review", "contacted", "resolved", "archived"],

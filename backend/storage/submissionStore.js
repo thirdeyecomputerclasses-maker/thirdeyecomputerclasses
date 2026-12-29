@@ -49,8 +49,11 @@ const submissionStore = {
   async create(data) {
     this.checkDB();
 
+    const formType = data.formType || "contact";
+    const isTeccEligible = formType === "course_inquiry" || formType === "contact";
+
     const submission = new Submission({
-      formType: data.formType || "contact",
+      formType,
       name: data.name || data.fullName || "Anonymous Applicant",
       email: data.email || "",
       phone: data.phone || "",
@@ -69,6 +72,12 @@ const submissionStore = {
       learningMode: data.learningMode || "classroom",
       sourcePage: data.sourcePage || "",
       sourceUrl: data.sourceUrl || "",
+      utm_source: data.utm_source || data.utmSource || "",
+      utm_medium: data.utm_medium || data.utmMedium || "",
+      utm_campaign: data.utm_campaign || data.utmCampaign || "",
+      gclid: data.gclid || "",
+      teccSynced: false,
+      teccSyncStatus: isTeccEligible ? "pending" : "skipped",
       metadata: data.metadata || {},
       status: "new",
     });

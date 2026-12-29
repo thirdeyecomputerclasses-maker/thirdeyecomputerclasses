@@ -25,6 +25,36 @@ if (typeof window !== "undefined" && !BASE_URL && window.location.hostname !== "
   );
 }
 
+const ATTRIBUTION_STORAGE_KEY = "thirdeye_lead_attribution";
+const ATTRIBUTION_KEYS = ["utm_source", "utm_medium", "utm_campaign", "gclid"];
+
+export function captureAttributionParams() {
+  if (typeof window === "undefined") return {};
+  try {
+    const existingRaw = sessionStorage.getItem(ATTRIBUTION_STORAGE_KEY);
+    const stored = existingRaw ? JSON.parse(existingRaw) : {};
+    const params = new URLSearchParams(window.location.search || "");
+    let updated = false;
+
+    ATTRIBUTION_KEYS.forEach((key) => {
+      const val = params.get(key);
+      if (val) {
+        stored[key] = val.trim();
+        updated = true;
+      }
+    });
+
+    if (updated) {
+      sessionStorage.setItem(ATTRIBUTION_STORAGE_KEY, JSON.stringify(stored));
+    }
+    return stored;
+  } catch {
+    return {};
+  }
+}
+
+captureAttributionParams();
+
 /**
  * Submit any website form to MongoDB (supports optional resume file upload to ImageKit)
  * @param {Object|FormData} submissionData
@@ -32,6 +62,7 @@ if (typeof window !== "undefined" && !BASE_URL && window.location.hostname !== "
  */
 export async function createSubmission(submissionData, resumeFile = null) {
   const url = `${API_BASE}`;
+  const attribution = captureAttributionParams();
   let body;
   let headers = {};
 
@@ -39,8 +70,18 @@ export async function createSubmission(submissionData, resumeFile = null) {
     if (submissionData instanceof FormData) {
       body = submissionData;
     } else {
+      const enriched = {
+        ...attribution,
+        sourceUrl:
+          submissionData.sourceUrl ||
+          (typeof window !== "undefined" ? window.location.href : ""),
+        sourcePage:
+          submissionData.sourcePage ||
+          (typeof document !== "undefined" ? document.title : ""),
+        ...submissionData,
+      };
       const fd = new FormData();
-      Object.entries(submissionData).forEach(([k, v]) => {
+      Object.entries(enriched).forEach(([k, v]) => {
         if (v !== undefined && v !== null) {
           fd.append(k, typeof v === "object" && !(v instanceof File) ? JSON.stringify(v) : v);
         }
@@ -52,7 +93,16 @@ export async function createSubmission(submissionData, resumeFile = null) {
     }
   } else {
     headers["Content-Type"] = "application/json";
-    body = JSON.stringify(submissionData);
+    body = JSON.stringify({
+      ...attribution,
+      sourceUrl:
+        submissionData.sourceUrl ||
+        (typeof window !== "undefined" ? window.location.href : ""),
+      sourcePage:
+        submissionData.sourcePage ||
+        (typeof document !== "undefined" ? document.title : ""),
+      ...submissionData,
+    });
   }
 
   const res = await fetch(url, {
@@ -147,5 +197,29 @@ export async function deleteSubmission(id) {
     throw new Error(json.message || "Failed to delete submission.");
   }
   return true;
+}
+
+export async function retryTeccSubmission(id) {
+  const res = await fetch(`${API_BASE}/${id}/sync-tecc`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+  });
+  const json = await res.json();
+  if (!res.ok) {
+    throw new Error(json.message || "Failed to sync submission with TECC Pulse.");
+  }
+  return json;
+}
+
+export async function syncPendingTeccSubmissions() {
+  const res = await fetch(`${API_BASE}/sync-pending-tecc`, {
+    method: "POST",
+    headers: getAuthHeaders(),
+  });
+  const json = await res.json();
+  if (!res.ok) {
+    throw new Error(json.message || "Failed to sync pending leads with TECC Pulse.");
+  }
+  return json.data;
 }
 

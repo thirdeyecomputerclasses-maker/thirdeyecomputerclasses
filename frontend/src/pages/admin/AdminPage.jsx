@@ -65,6 +65,7 @@ import {
   getSubmissionStats,
   updateSubmissionStatus,
   deleteSubmission,
+  retryTeccSubmission,
 } from "../../services/submissionApi";
 import {
   getBlogs,
@@ -750,6 +751,26 @@ export default function AdminPage() {
       loadSubmissions();
     } catch (err) {
       alert(`Failed to update status: ${err.message}`);
+    }
+  };
+
+  const handleRetryTeccSync = async (submissionId) => {
+    try {
+      const response = await retryTeccSubmission(submissionId);
+      if (response?.data) {
+        setSubmissions((prev) =>
+          prev.map((s) => (s._id === submissionId ? response.data : s))
+        );
+      }
+      if (response?.result?.ok) {
+        showToast(`Synced with TECC Pulse (${response.result.status}).`);
+      } else {
+        showToast(
+          `TECC Pulse sync status: ${response?.result?.status || "pending"}`
+        );
+      }
+    } catch (err) {
+      alert(`Failed to retry TECC Pulse sync: ${err.message}`);
     }
   };
 
@@ -2505,6 +2526,32 @@ export default function AdminPage() {
                               <ExternalLink size={14} />
                               <span>View Resume</span>
                             </a>
+                          )}
+                          {(sub.formType === "course_inquiry" || sub.formType === "contact") && (
+                            sub.teccSynced ? (
+                              <span
+                                className="sub-contact-link"
+                                style={{ color: "#4ade80", borderColor: "rgba(74,222,128,0.25)" }}
+                                title={`TECC Pulse CRM: ${sub.teccSyncStatus || "created"}`}
+                              >
+                                <CheckCircle2 size={13} />
+                                <span>CRM Synced</span>
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => handleRetryTeccSync(sub._id)}
+                                className="sub-btn-resume"
+                                title={sub.teccLastError || `TECC Pulse status: ${sub.teccSyncStatus || "pending"}`}
+                              >
+                                <RefreshCw size={13} />
+                                <span>
+                                  {sub.teccSyncStatus === "invalid_data"
+                                    ? "Invalid Mobile"
+                                    : "Sync CRM"}
+                                </span>
+                              </button>
+                            )
                           )}
                         </div>
 

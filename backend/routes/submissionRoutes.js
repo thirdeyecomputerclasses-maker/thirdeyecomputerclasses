@@ -44,6 +44,20 @@ router.patch(
   submissionController.updateSubmissionStatus
 );
 
+router.post(
+  "/:id/sync-tecc",
+  verifyClearanceToken,
+  requireRole("submissions_admin"),
+  submissionController.retryTeccSync
+);
+
+router.post(
+  "/sync-pending-tecc",
+  verifyClearanceToken,
+  requireRole("submissions_admin"),
+  submissionController.syncAllPendingTecc
+);
+
 router.delete(
   "/:id",
   verifyClearanceToken,

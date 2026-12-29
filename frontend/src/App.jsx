@@ -7,9 +7,14 @@ import { SoundProvider } from "./context/SoundContext";
 import ClerkSafeProvider from "./context/ClerkSafeProvider";
 
 import { EnquiryProvider } from "./context/EnquiryContext";
+import { captureAttributionParams } from "./services/submissionApi";
 
 function App() {
   const [isPreloading, setIsPreloading] = useState(true);
+
+  useEffect(() => {
+    captureAttributionParams();
+  }, []);
 
   // Prevent background scroll while preloader is active
   useEffect(() => {
@@ -39,4 +44,4 @@ function App() {
 }
 
 export default App;
-
+

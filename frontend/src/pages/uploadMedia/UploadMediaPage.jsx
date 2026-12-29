@@ -59,7 +59,7 @@ const SUPPORTED_PAGES = [
     label: "Franchise",
     path: "/franchise",
     icon: "🏢",
-    desc: "Branches (11), Partner Testimonials (6) & Branch Owner Video Testimonials (6 incl. Divyanshu Agarwal)",
+    desc: "Branches (11), Partner Testimonials (5) & Branch Owner Video Testimonials (5 incl. Divyanshu Agarwal)",
   },
   {
     id: "placements",
@@ -905,7 +905,7 @@ const PAIRED_FRANCHISE_SLOTS = {
       case "hero":
         return "Hero Panoramic (1)";
       case "branches":
-        return "15+ Running Centers";
+        return "11+ Running Centers";
       case "founder":
         return "Founder Portrait";
       case "driftwall":
@@ -925,7 +925,7 @@ const PAIRED_FRANCHISE_SLOTS = {
       case "franchise_owners":
         return "Franchise Owners (4) — Auto-Synced";
       case "partner_testimonials":
-        return "Franchise Owners / Partners (6) — Auto-Synced";
+        return "Franchise Owners / Partners (5) — Auto-Synced";
       case "awards":
         return "Awards & Recognition (7)";
       case "placement_drive":

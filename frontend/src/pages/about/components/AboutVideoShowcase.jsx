@@ -1,31 +1,84 @@
 import React, { useRef, useState, useEffect } from "react";
 import { Play, Pause, Volume2, VolumeX, Maximize2, ExternalLink } from "lucide-react";
-import { fetchMedia, getVideoInfo } from "../../../services/mediaApi";
+import { fetchMedia, getVideoInfo, resolveMediaUrl } from "../../../services/mediaApi";
+
+const SESSION_CACHE_KEY = "thirdeye_about_reel_url";
+const FALLBACK_REEL_URL = "/assets/webreel.mp4";
 
 export default function AboutVideoShowcase() {
   const videoRef = useRef(null);
   const containerRef = useRef(null);
-  const [videoSrc, setVideoSrc] = useState("/assets/webreel.mp4");
+  const [videoSrc, setVideoSrc] = useState(() => {
+    try {
+      return sessionStorage.getItem(SESSION_CACHE_KEY) || null;
+    } catch {
+      return null;
+    }
+  });
+  const [isNearViewport, setIsNearViewport] = useState(false);
   const [isPlaying, setIsPlaying] = useState(true);
   const [isMuted, setIsMuted] = useState(true);
   const [progress, setProgress] = useState(0);
 
-  const videoInfo = getVideoInfo(videoSrc);
+  const videoInfo = getVideoInfo(videoSrc || "");
 
+  // Resolve CDN / ImageKit URL first so local Netlify /assets/webreel.mp4 is never eagerly downloaded
   useEffect(() => {
-    fetchMedia({ page: "about", type: "video" })
-      .then((data) => {
-        const slot = data?.find((s) => s.slotKey === "about_showcase_reel");
-        if (slot?.url) {
-          setVideoSrc(slot.url);
+    let isMounted = true;
+    const loadShowreel = () => {
+      fetchMedia({ page: "about", type: "video" })
+        .then((data) => {
+          if (!isMounted) return;
+          const slot = data?.find((s) => s.slotKey === "about_showcase_reel");
+          const resolved = slot?.url ? resolveMediaUrl(slot.url) : FALLBACK_REEL_URL;
+          setVideoSrc(resolved);
+          try {
+            sessionStorage.setItem(SESSION_CACHE_KEY, resolved);
+          } catch {}
+        })
+        .catch(() => {
+          if (isMounted) {
+            setVideoSrc((prev) => prev || FALLBACK_REEL_URL);
+          }
+        });
+    };
+
+    loadShowreel();
+    window.addEventListener("thirdeye_media_updated", loadShowreel);
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener("thirdeye_media_updated", loadShowreel);
+    };
+  }, []);
+
+  // Only start streaming/playing when section enters or nears the viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setIsNearViewport(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsNearViewport(true);
+        } else if (videoRef.current && !videoRef.current.paused) {
+          videoRef.current.pause();
+          setIsPlaying(false);
         }
-      })
-      .catch(() => {});
+      },
+      { rootMargin: "220px" }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video) return;
+    if (!video || !videoSrc || !isNearViewport) return;
 
     video.play().then(() => {
       setIsPlaying(true);
@@ -43,7 +96,7 @@ export default function AboutVideoShowcase() {
 
     video.addEventListener("timeupdate", handleTimeUpdate);
     return () => video.removeEventListener("timeupdate", handleTimeUpdate);
-  }, [videoSrc]);
+  }, [videoSrc, isNearViewport]);
 
   const togglePlay = () => {
     const video = videoRef.current;
@@ -89,7 +142,11 @@ export default function AboutVideoShowcase() {
             onClick={videoInfo.type === "direct" ? togglePlay : undefined}
             className="relative rounded-[24px] sm:rounded-[30px] overflow-hidden border border-[#f6d96b]/25 bg-[#0a0805] shadow-[0_20px_60px_rgba(0,0,0,0.9)] aspect-video max-h-[75vh] w-full"
           >
-            {videoInfo.type === "instagram" ? (
+            {!videoSrc || !isNearViewport ? (
+              <div className="w-full h-full flex items-center justify-center bg-[#0a0805]">
+                <div className="w-12 h-12 rounded-full border-2 border-[#f6d96b]/30 border-t-[#f6d96b] animate-spin" />
+              </div>
+            ) : videoInfo.type === "instagram" ? (
               <div className="relative w-full h-full flex items-center justify-center bg-black/90 p-2 sm:p-4">
                 <iframe
                   src={videoInfo.embedUrl}
@@ -119,19 +176,19 @@ export default function AboutVideoShowcase() {
               />
             ) : (
               <>
-                <video
-                  ref={videoRef}
-                  key={videoSrc}
-                  autoPlay
-                  loop
-                  muted={isMuted}
-                  playsInline
-                  preload="metadata"
-                  className="w-full h-full object-cover"
-                >
-                  <source src={videoSrc} type="video/mp4" />
-                  Your browser does not support the video tag.
-                </video>
+                  <video
+                    ref={videoRef}
+                    key={videoSrc}
+                    autoPlay
+                    loop
+                    muted={isMuted}
+                    playsInline
+                    preload="metadata"
+                    className="w-full h-full object-cover"
+                  >
+                    <source src={videoSrc} type="video/mp4" />
+                    Your browser does not support the video tag.
+                  </video>
 
                 {/* Subtle Gradient Vignette Overlays */}
                 <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-black/60 via-transparent to-black/30" />

@@ -142,15 +142,15 @@ class MentorStore {
             }
           );
           await Mentor.updateMany(
-            { name: { $regex: /^puneet sharma$/i } },
+            { name: { $regex: /puneet\s+sharma/i } },
             { $set: { order: 3 } }
           );
           await Mentor.updateMany(
-            { name: { $regex: /^preeti sharma$/i } },
+            { name: { $regex: /preeti\s+sharma/i } },
             { $set: { order: 4 } }
           );
           await Mentor.updateMany(
-            { name: { $regex: /^neelam sharma$/i } },
+            { name: { $regex: /neelam\s+sharma/i } },
             {
               $set: {
                 designation: "Chief Executive Director",

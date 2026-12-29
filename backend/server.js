@@ -13,6 +13,7 @@ const path = require("path");
 const mediaRoutes = require("./routes/mediaRoutes");
 const mentorRoutes = require("./routes/mentorRoutes");
 const careerRoutes = require("./routes/careerRoutes");
+const { startTeccRetryWorker } = require("./services/teccPulseService");
 
 dotenv.config();
 
@@ -25,6 +26,12 @@ connectDB().then(async () => {
     await MediaStore.syncSlots();
   } catch (err) {
     console.warn("Initial MediaStore sync warning:", err.message);
+  }
+  try {
+    const MentorStore = require("./storage/mentorStore");
+    await MentorStore.seedIfEmpty();
+  } catch (err) {
+    console.warn("Initial MentorStore sync warning:", err.message);
   }
 });
 
@@ -102,6 +109,7 @@ app.use((err, req, res, next) => {
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
+  startTeccRetryWorker();
 });
 
 module.exports = app;
