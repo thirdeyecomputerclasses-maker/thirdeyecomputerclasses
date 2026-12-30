@@ -26,10 +26,11 @@ const INITIAL_SEED_MENTORS = [
   {
     id: "seed_3",
     name: "Puneet Sharma",
-    designation: "Managing Director",
+    designation: "Co-Founder & Executive Director",
     category: "leadership",
-    image: "https://ik.imagekit.io/thirdeye/leadership/puneet_sharma.png",
-    description: "Managing Director with over 20 years of experience in technical direction and operations.",
+    image: "",
+    description:
+      "Puneet Sharma is the Co-Founder & Executive Director of Thirdeye Computer Classes, bringing over 20 years of experience in management, organizational leadership, and business operations. He plays an important role in shaping the company's strategic direction, strengthening organizational processes, and driving sustainable business growth.\n\nWith strong leadership, communication, and relationship management skills, he focuses on effective decision-making, operational efficiency, and building a strong organizational foundation. His experience and management approach contribute to the company's long-term vision, institutional development, and continued growth.\n\nHe is committed to creating a well-structured organization that delivers quality education, builds lasting relationships, and creates meaningful opportunities for students and professionals.",
     order: 3,
     isActive: true,
   },
@@ -143,7 +144,21 @@ class MentorStore {
           );
           await Mentor.updateMany(
             { name: { $regex: /puneet\s+sharma/i } },
-            { $set: { order: 3 } }
+            {
+              $set: {
+                designation: "Co-Founder & Executive Director",
+                order: 3,
+                description:
+                  "Puneet Sharma is the Co-Founder & Executive Director of Thirdeye Computer Classes, bringing over 20 years of experience in management, organizational leadership, and business operations. He plays an important role in shaping the company's strategic direction, strengthening organizational processes, and driving sustainable business growth.\n\nWith strong leadership, communication, and relationship management skills, he focuses on effective decision-making, operational efficiency, and building a strong organizational foundation. His experience and management approach contribute to the company's long-term vision, institutional development, and continued growth.\n\nHe is committed to creating a well-structured organization that delivers quality education, builds lasting relationships, and creates meaningful opportunities for students and professionals.",
+              },
+            }
+          );
+          await Mentor.updateMany(
+            {
+              name: { $regex: /puneet\s+sharma/i },
+              image: { $regex: /ik\.imagekit\.io\/thirdeye\/leadership\/puneet_sharma\.png/i },
+            },
+            { $set: { image: "" } }
           );
           await Mentor.updateMany(
             { name: { $regex: /preeti\s+sharma/i } },

@@ -565,7 +565,6 @@ export default function Navbar() {
                       isActive("/trusted-computer-classes-in-jaipur") ||
                       isActive("/about-us") ||
                       isActive("/contact-us") ||
-                      location.pathname.startsWith("/careers") ||
                       activeDropdown === "company"
                         ? "text-[#f3cf65] bg-[#f3cf65]/15 font-semibold"
                         : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
@@ -706,15 +705,32 @@ export default function Navbar() {
                 <li>
                   <Link
                     to="/assessments"
-                    className={`px-2.5 xl:px-3 py-1.5 rounded-full text-[12.5px] xl:text-[13.5px] font-medium tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3cf65] flex items-center gap-1.5 ${
+                    className={`px-2 xl:px-2.5 py-1.5 rounded-full text-[12px] xl:text-[13px] font-medium tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3cf65] flex items-center gap-1.5 ${
                       isActive("/assessments") || location.pathname.startsWith("/assessment/") || location.pathname.startsWith("/skill-assessment")
                         ? "text-[#f3cf65] bg-[#f3cf65]/15 font-semibold"
                         : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
                     }`}
                   >
                     <span className="whitespace-nowrap">Skill Tests</span>
-                    <span className="text-[9px] font-bold bg-[#f6d96b]/20 text-[#f6d96b] border border-[#f6d96b]/40 px-1.5 py-0.5 rounded-full shrink-0">
+                    <span className="hidden xl:inline-flex text-[9px] font-bold bg-[#f6d96b]/20 text-[#f6d96b] border border-[#f6d96b]/40 px-1.5 py-0.5 rounded-full shrink-0">
                       FREE
+                    </span>
+                  </Link>
+                </li>
+
+                {/* 9. CAREERS */}
+                <li>
+                  <Link
+                    to="/careers"
+                    className={`px-2 xl:px-2.5 py-1.5 rounded-full text-[12px] xl:text-[13px] font-medium tracking-wide whitespace-nowrap transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f3cf65] flex items-center gap-1.5 ${
+                      isActive("/careers") || location.pathname.startsWith("/careers/") || isActive("/work-with-us")
+                        ? "text-[#f3cf65] bg-[#f3cf65]/15 font-semibold shadow-[0_0_12px_rgba(243,207,101,0.15)]"
+                        : "text-zinc-300 hover:text-white hover:bg-white/[0.05]"
+                    }`}
+                  >
+                    <span className="whitespace-nowrap">Careers</span>
+                    <span className="hidden xl:inline-flex text-[9px] font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/35 px-1.5 py-0.5 rounded-full shrink-0">
+                      HIRING
                     </span>
                   </Link>
                 </li>
@@ -1115,6 +1131,27 @@ export default function Navbar() {
                 FREE
               </span>
             </Link>
+
+            {/* 9. Careers */}
+            <Link
+              to="/careers"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`flex items-center justify-between p-3 rounded-xl text-sm font-medium transition-all ${
+                isActive("/careers") || location.pathname.startsWith("/careers/") || isActive("/work-with-us")
+                  ? "bg-[#f6d96b]/15 text-[#f6d96b] font-semibold border border-[#f6d96b]/30"
+                  : "text-zinc-200 hover:bg-[#18130d]"
+              }`}
+            >
+              <span className="flex items-center gap-3">
+                <div className="w-7 h-7 rounded-lg bg-[#18130d] border border-[#2c2318] flex items-center justify-center text-[#f6d96b]">
+                  <Briefcase className="w-4 h-4" />
+                </div>
+                <span>Careers</span>
+              </span>
+              <span className="text-[10px] font-mono font-bold bg-emerald-400/15 border border-emerald-400/35 text-emerald-300 px-2 py-0.5 rounded-full">
+                HIRING
+              </span>
+            </Link>
           </nav>
         </div>
 
@@ -1161,6 +1198,7 @@ export default function Navbar() {
               "Rise and Shine",
               "Company",
               "Franchise",
+              "Careers",
               "Pay Now"
             ],
             "url": [
@@ -1170,6 +1208,7 @@ export default function Navbar() {
               "/students-review-2",
               "/trusted-computer-classes-in-jaipur",
               "/franchise",
+              "/careers",
               "/pay-now"
             ]
           }),

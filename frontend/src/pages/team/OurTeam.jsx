@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { fetchMedia } from "../../services/mediaApi";
 import logo from "../../assets/logo.webp";
 import preetiSharmaImg from "../../assets/leadership/preeti_sharma.png";
-import puneetSharmaImg from "../../assets/leadership/puneet_sharma.png";
+import puneetSharmaImg from "../../assets/leadership/puneet_sharma_new.jpg";
 import suumitSharmaImg from "../../assets/leadership/suumit_sharma.png";
 import mlChaudharyImg from "../../assets/leadership/ml_chaudhary.png";
 import neelamSharmaImg from "../../assets/leadership/neelam_sharma.png";
@@ -56,11 +56,11 @@ const mentors = [
   {
     id: 3,
     name: "Puneet Sharma",
-    role: "Managing Director",
+    role: "Co-Founder & Executive Director",
     category: "DIRECTORATE",
     image: puneetSharmaImg,
     description:
-      "Puneet Sharma, Managing Director of Thirdeye Computer Classes, is a results-oriented professional with over 20 years of experience in managing and direction. Possesses excellent time management skills, top customer-relations abilities, and strong communication methods.",
+      "Puneet Sharma is the Co-Founder & Executive Director of Thirdeye Computer Classes, bringing over 20 years of experience in management, organizational leadership, and business operations. He plays an important role in shaping the company's strategic direction, strengthening organizational processes, and driving sustainable business growth.\n\nWith strong leadership, communication, and relationship management skills, he focuses on effective decision-making, operational efficiency, and building a strong organizational foundation. His experience and management approach contribute to the company's long-term vision, institutional development, and continued growth.\n\nHe is committed to creating a well-structured organization that delivers quality education, builds lasting relationships, and creates meaningful opportunities for students and professionals.",
   },
   {
     id: 4,

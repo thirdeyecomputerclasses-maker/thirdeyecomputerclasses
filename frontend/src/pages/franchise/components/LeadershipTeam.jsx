@@ -16,7 +16,7 @@ import {
 // Official leadership photos
 import mlChaudharyImg from "../../../assets/leadership/ml_chaudhary.png";
 import preetiSharmaImg from "../../../assets/leadership/preeti_sharma.png";
-import puneetSharmaImg from "../../../assets/leadership/puneet_sharma.png";
+import puneetSharmaImg from "../../../assets/leadership/puneet_sharma_new.jpg";
 import suumitSharmaImg from "../../../assets/leadership/suumit_sharma.png";
 import neelamSharmaImg from "../../../assets/leadership/neelam_sharma.png";
 import khushwangSharmaImg from "../../../assets/leadership/khushwang_sharma.png";
@@ -63,13 +63,13 @@ export default function LeadershipTeam({ onOpenInquiry }) {
     {
       id: "puneet-sharma",
       name: "Puneet Sharma",
-      role: "MANAGING DIRECTOR",
+      role: "CO-FOUNDER & EXECUTIVE DIRECTOR",
       category: "board",
       tier: "Directorate",
       tag: "20+ Years Mastery",
       focus: "Network Expansion & ROI",
       image: puneetSharmaImg,
-      desc: "Results-oriented visionary with 20+ years expertise in institutional expansion, center profitability modeling, and ongoing partner handholding.",
+      desc: "Co-Founder & Executive Director with 20+ years in management, organizational leadership, operational efficiency, and sustainable institutional growth.",
       impact: "Direct partner onboarding, location feasibility & P&L guidance"
     },
     {

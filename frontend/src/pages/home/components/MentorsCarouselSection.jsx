@@ -7,7 +7,7 @@ import { getMentors } from "../../../services/mentorApi";
 // Local Fallbacks (Latest updated assets)
 import mlChaudharyImg from "../../../assets/leadership/ml_chaudhary.png";
 import preetiSharmaWebp from "../../../assets/leadership/preeti_sharma.webp";
-import puneetSharmaImg from "../../../assets/leadership/puneet_sharma.png";
+import puneetSharmaImg from "../../../assets/leadership/puneet_sharma_new.jpg";
 import suumitSharmaWebp from "../../../assets/leadership/suumit_sharma.webp";
 import neelamSharmaWebp from "../../../assets/leadership/neelam_sharma.webp";
 import khushwangSharmaImg from "../../../assets/leadership/khushwang_sharma.png";
@@ -43,7 +43,7 @@ const INITIAL_MEMBERS = [
     carouselSlotKey: "carousel_mentor_3",
     nameMatch: "puneet",
     name: "Puneet Sharma",
-    designation: "Managing Director",
+    designation: "Co-Founder & Executive Director",
     category: "leadership",
     defaultImage: puneetSharmaImg,
   },
@@ -237,15 +237,19 @@ export default function MentorsCarouselSection() {
               (init.nameMatch && member.name?.toLowerCase().includes(init.nameMatch))
           );
 
+        const isStaleDefaultImg =
+          typeof member.image === "string" &&
+          member.image.includes("ik.imagekit.io/thirdeye/leadership/puneet_sharma.png");
+
         const liveUrl =
           (match && customSlotMap[match.slotKey]) ||
           (match && customSlotMap[match.carouselSlotKey]) ||
           (match?.nameMatch && customSlotMap[match.nameMatch]) ||
-          member.image ||
+          (!isStaleDefaultImg ? member.image : "") ||
+          match?.defaultImage ||
           (match && slotMap[match.slotKey]) ||
           (match && slotMap[match.carouselSlotKey]) ||
-          (match?.nameMatch && slotMap[match.nameMatch]) ||
-          match?.defaultImage;
+          (match?.nameMatch && slotMap[match.nameMatch]);
 
         return {
           id: member._id || member.id,
